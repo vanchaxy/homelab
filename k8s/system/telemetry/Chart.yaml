@@ -9,10 +9,10 @@ dependencies:
     version: 33.0.2
     repository: https://prometheus-community.github.io/helm-charts/
   - name: vector
-    version: 0.62.1
+    version: 0.63.0
     repository: https://helm.vector.dev
   - name: vector
-    version: 0.62.1
+    version: 0.63.0
     repository: https://helm.vector.dev
     alias: vector-syslog
   - name: helpers
