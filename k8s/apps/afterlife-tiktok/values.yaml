@@ -7,7 +7,7 @@ afterlife-tiktok:
         main:
           image:
             repository: ghcr.io/vanchaxy/afterlife-tiktok
-            tag: 0.1.8@sha256:231f258870430bc416c087e06849e15ecf6ef31ed4a3a3ab7747f6700a28d31e
+            tag: 0.1.10@sha256:5035279c1bbfa90f54db38d3cbe5fea685ae8a349980f6cc5e3218a886d6cb26
           resources:
             requests:
               cpu: 10m
