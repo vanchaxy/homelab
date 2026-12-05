@@ -6,7 +6,42 @@ config interface 'loopback'
 	option netmask '255.0.0.0'
 
 config globals 'globals'
-	option ula_prefix 'fd83:bf69:3c48::/48'
+	option ula_prefix 'fdab:d44d:c6bc::/48'
+
+config device
+	option name 'br-lan'
+	option type 'bridge'
+	list ports 'eth0'
+
+config bridge-vlan
+	option device 'br-lan'
+	option vlan '10'
+	list ports 'eth0:t'
+
+config bridge-vlan
+	option device 'br-lan'
+	option vlan '20'
+	list ports 'eth0:t'
+
+config bridge-vlan
+	option device 'br-lan'
+	option vlan '30'
+	list ports 'eth0:t'
+
+config bridge-vlan
+	option device 'br-lan'
+	option vlan '40'
+	list ports 'eth0:t'
+
+config bridge-vlan
+	option device 'br-lan'
+	option vlan '50'
+	list ports 'eth0:t'
+
+config bridge-vlan
+	option device 'br-lan'
+	option vlan '70'
+	list ports 'eth0:t'
 
 config interface 'lan'
 	option device 'br-lan.10'
@@ -14,44 +49,6 @@ config interface 'lan'
 	list ipaddr '10.10.10.2/24'
 	option gateway '10.10.10.1'
 	option dns '10.10.10.1'
-
-config device
-	option name 'br-lan'
-	option type 'bridge'
-	list ports 'lan1'
-	list ports 'lan2'
-	list ports 'wan'
-
-config bridge-vlan
-	option device 'br-lan'
-	option vlan '10'
-	option ports 'wan:t'
-
-config bridge-vlan
-	option device 'br-lan'
-	option vlan '20'
-	option ports 'wan:t lan2:u*'
-
-config bridge-vlan
-	option device 'br-lan'
-	option vlan '30'
-	list ports 'wan:t'
-
-config bridge-vlan
-	option device 'br-lan'
-	option vlan '40'
-	list ports 'wan:t'
-
-config bridge-vlan
-	option device 'br-lan'
-	option vlan '50'
-	list ports 'wan:t'
-	list ports 'lan1:u*'
-
-config bridge-vlan
-	option device 'br-lan'
-	option vlan '70'
-	list ports 'wan:t'
 
 config interface 'trusted'
 	option device 'br-lan.20'
@@ -72,4 +69,3 @@ config interface 'media'
 config interface 'guest'
 	option device 'br-lan.70'
 	option proto 'none'
-

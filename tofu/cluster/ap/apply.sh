@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# Apply the GL-A1300's OpenWrt config files over SSH.
+# Apply the NWA50AX Pro's OpenWrt config files over SSH.
 #
-#   apply.sh <host>      GL_FILES (JSON path -> content), APPLY_MODE=apply | dry-run
+#   apply.sh <host>      AP_FILES (JSON path -> content), APPLY_MODE=apply | dry-run
 #
 # Compares each file with the live one; no difference -> nothing. Otherwise backs
 # up the current files, arms a background revert, writes the files, runs
 # reload_config, reconnects to prove access survived and cancels the revert.
-# The diff (passphrases masked) is left in /root/tofu/diff.txt on the GL.
+# The diff (passphrases masked) is left in /root/tofu/diff.txt on the AP.
 set -euo pipefail
 
 host="$1"
@@ -17,7 +17,7 @@ work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 umask 077
 
-printf '%s' "$GL_FILES" > "$work/files.json"
+printf '%s' "$AP_FILES" > "$work/files.json"
 changed=()
 : > "$work/diff.txt"
 for path in $(python3 -c 'import json,sys;print(" ".join(json.load(open(sys.argv[1]))))' "$work/files.json"); do

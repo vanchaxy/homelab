@@ -53,6 +53,8 @@ jobs:
           tofu_version: v1.13.10
           tofu_wrapper: false
 
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+
       - name: Install talosctl and kubectl
         run: |
           mkdir -p "$HOME/.local/bin"
