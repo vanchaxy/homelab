@@ -17,7 +17,7 @@ media:
         main:
           image:
             repository: linuxserver/qbittorrent
-            tag: 5.3.1-libtorrentv1@sha256:de643bfc4adf33a88dc200e3f1bfe63a55e228825d6778787d26cac75082497f
+            tag: 5.3.1-libtorrentv1@sha256:b4174e932a61dc25fef8cc30387dd502778102be7cfe4148310f6f912421329c
           env:
             PUID: 568
             PGID: 568
@@ -157,7 +157,7 @@ media:
         main:
           image:
             repository: linuxserver/radarr
-            tag: 7.0.3@sha256:044788f5508b7f67a3e0368cdd142c77c4d4cd5aec2efaba53e1a68b6b6231e7
+            tag: 7.0.3@sha256:77dff080a4596fc5d13ed3af0753aa34747d7b600b8d7b831b6f5bb9e1cbeb9b
           env:
             PUID: 568
             PGID: 568
