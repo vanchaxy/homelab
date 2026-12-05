@@ -139,8 +139,17 @@ import {
   id = "dns_configuration"
 }
 
-module "gl" {
-  source = "./gl"
+moved {
+  from = module.gl.random_password.wifi
+  to   = module.ap.random_password.wifi
+}
+
+module "ap" {
+  source = "./ap"
 
   authorized_keys = [var.laptop_public_ed25519, local.ci_public_ed25519]
+}
+
+module "switches" {
+  source = "./switches"
 }

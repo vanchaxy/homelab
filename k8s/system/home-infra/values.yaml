@@ -5,6 +5,7 @@ hosts:
   vymanager: 10.10.10.1
   ap: 10.10.10.2
   switch: 10.10.10.3
+  switch-entrance: 10.10.10.4
   vr-ap: 10.10.20.3
   unraid: 10.10.61.10
   nfs: 10.10.61.10

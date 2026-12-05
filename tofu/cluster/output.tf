@@ -105,20 +105,49 @@ output "adguard_admin_password" {
   sensitive = true
 }
 
-resource "terraform_data" "apply_gl" {
-  triggers_replace = [sha256(jsonencode(module.gl.files)), var.apply_mode]
+resource "terraform_data" "apply_ap" {
+  triggers_replace = [sha256(jsonencode(module.ap.files)), var.apply_mode]
 
   provisioner "local-exec" {
-    command = "${path.module}/gl/apply.sh 10.10.10.2"
+    command = "${path.module}/ap/apply.sh 10.10.10.2"
     environment = {
       APPLY_MODE = var.apply_mode
-      GL_FILES   = jsonencode(module.gl.files)
+      AP_FILES   = jsonencode(module.ap.files)
     }
   }
 }
 
+resource "terraform_data" "apply_switch" {
+  for_each         = module.switches.switches
+  triggers_replace = [sha256(each.value.state), var.apply_mode]
+
+  provisioner "local-exec" {
+    command = "uv run --quiet --no-project --with-requirements ${path.module}/switches/requirements.txt ${path.module}/switches/apply.py ${each.value.kind} ${each.value.host}"
+    environment = {
+      APPLY_MODE      = var.apply_mode
+      SWITCH_STATE    = each.value.state
+      SWITCH_PASSWORD = module.switches.passwords[each.key]
+    }
+  }
+}
+
+output "switch_passwords" {
+  value     = module.switches.passwords
+  sensitive = true
+}
+
 output "wifi_keys" {
-  value     = module.gl.wifi_keys
+  value     = module.ap.wifi_keys
+  sensitive = true
+}
+
+output "ap_files" {
+  value     = module.ap.files
+  sensitive = true
+}
+
+output "ap_root_password" {
+  value     = module.ap.root_password
   sensitive = true
 }
 
