@@ -8,6 +8,21 @@ crowdsec:
       registrationTokenKey: REGISTRATION_TOKEN
 
   config:
+    config.yaml.local: |
+      api:
+        server:
+          auto_registration:
+            enabled: true
+            token: "${REGISTRATION_TOKEN}"
+            allowed_ranges:
+              - "127.0.0.1/32"
+              - "192.168.0.0/16"
+              - "10.0.0.0/8"
+              - "172.16.0.0/12"
+      db_config:
+        flush:
+          agents_autodelete:
+            login_password: 15m
     parsers:
       s00-raw:
         victorialogs-raw.yaml: |
