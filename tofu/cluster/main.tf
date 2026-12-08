@@ -44,7 +44,7 @@ locals {
   ci_public_ed25519 = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIJJrSnA851nBzfeHUNWDvUKuoVO4HBiqLMJ/DpOA2EK homelab-ci"
 
   # renovate: datasource=custom.vyos-stream depName=vyos-stream
-  vyos_version = "2026.03"
+  vyos_version = "2026.11"
 }
 
 module "vyos" {
