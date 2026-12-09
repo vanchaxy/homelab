@@ -12,7 +12,8 @@ hermes-karyna:
           env:
             TZ: Europe/Prague
             HINDSIGHT_MODE: local_external
-            HINDSIGHT_API_URL: http://hermes-karyna-hindsight:8888
+            HINDSIGHT_API_URL: http://hindsight.hindsight.svc.cluster.local:8888
+            HINDSIGHT_BANK_ID: karyna
             SEARXNG_URL: http://hermes-karyna-searxng:8080
             HERMES_TELEGRAM_MEDIA_BATCH_DELAY_SECONDS: "2"
             HERMES_DASHBOARD: "1"
