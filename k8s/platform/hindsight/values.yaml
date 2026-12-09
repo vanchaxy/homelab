@@ -35,7 +35,8 @@ hindsight:
             HINDSIGHT_API_EMBEDDINGS_OPENAI_MODEL: qwen/qwen3-embedding-8b
             HINDSIGHT_API_EMBEDDINGS_OPENAI_DIMENSIONS: "1024"
             HINDSIGHT_API_EMBEDDINGS_OPENAI_BATCH_SIZE: "32"
-            HINDSIGHT_API_EMBEDDINGS_QUERY_PREFIX: "Instruct: Given a question about a person, retrieve the memories that answer it\nQuery: "
+            HINDSIGHT_API_EMBEDDINGS_QUERY_PREFIX: "Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery:"
+            HINDSIGHT_API_ENABLE_GRAPH_RETRIEVAL: "false"
             HINDSIGHT_API_RERANKER_PROVIDER: rrf
             HINDSIGHT_API_TEXT_SEARCH_EXTENSION: native
             HINDSIGHT_API_TEXT_SEARCH_EXTENSION_NATIVE_LANGUAGE: english
