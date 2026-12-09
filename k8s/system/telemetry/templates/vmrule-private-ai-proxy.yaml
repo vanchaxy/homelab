@@ -12,7 +12,7 @@ spec:
             sum by (status, verified) (
               increase(private_ai_proxy_requests_total{method="POST", verified="false"}[15m])
               or
-              increase(private_ai_proxy_requests_total{method="POST", status=~"2..", verified!="true"}[15m])
+              increase(private_ai_proxy_requests_total{method="POST", status=~"2..", verified="none"}[15m])
             ) > 0
           labels:
             severity: critical

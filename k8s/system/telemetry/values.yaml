@@ -216,6 +216,8 @@ vector:
             verified = "true"
           } else if e.verified == false {
             verified = "false"
+          } else if e.receipt_id != null {
+            verified = "pending"
           }
           . = {
             "type": to_string(e.type) ?? "",
