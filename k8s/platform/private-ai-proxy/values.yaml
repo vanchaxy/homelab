@@ -1,124 +1,24 @@
-private-ai-proxy:
-  defaultPodOptions:
-    securityContext:
-      runAsNonRoot: true
-      runAsUser: 65532
-      runAsGroup: 65532
-      seccompProfile:
-        type: RuntimeDefault
+installImage:
+  repository: docker.io/library/node
+  tag: 24.12.0-alpine3.23@sha256:c921b97d4b74f51744057454b306b418cf693865e73b8100559189605f6955b8
 
-  controllers:
-    main:
-      initContainers:
-        install:
-          image:
-            repository: docker.io/library/node
-            tag: 24.12.0-alpine3.23@sha256:c921b97d4b74f51744057454b306b418cf693865e73b8100559189605f6955b8
-          command:
-            - sh
-            - -ec
-            - |
-              mkdir -p /tmp/pap
-              cp /npm/package.json /npm/package-lock.json /tmp/pap/
-              cd /tmp/pap
-              npm ci --omit=dev --ignore-scripts --no-audit --no-fund --loglevel=error
-              cp node_modules/private-ai-proxy-linux-x64/vendor/private-ai-proxy /opt/bin/
-          env:
-            HOME: /tmp
-            npm_config_cache: /tmp/npm
-            npm_config_update_notifier: "false"
-          securityContext: &securityContext
-            allowPrivilegeEscalation: false
-            readOnlyRootFilesystem: true
-            capabilities:
-              drop: ["ALL"]
-          resources:
-            requests:
-              cpu: 10m
-              memory: 128Mi
-            limits:
-              memory: 256Mi
-      containers:
-        main:
-          image:
-            repository: gcr.io/distroless/static-debian12
-            tag: nonroot@sha256:afa5c872c891853ca7fcf1f12c3edb23f7eeef36189728842dd51042ff57f7ab
-          command:
-            - /opt/bin/private-ai-proxy
-          args:
-            - serve
-            - https://tee.redpill.ai
-            - --listen
-            - 0.0.0.0:4180
-            - --allow-network-access
-            - --client-host
-            - private-ai-proxy.private-ai-proxy.svc.cluster.local
-            - --client-host
-            - private-ai-proxy.private-ai-proxy.svc
-            - --client-host
-            - private-ai-proxy.private-ai-proxy
-            - --client-host
-            - private-ai-proxy
-            - --require-claim
-            - no_unattested_accelerators
-            - --accept-subject
-            - app-id:0x89c51ab856bee41efe78c40309a4deb277a02a0f
-            - --accept-dstack-kms-root-public-key
-            - 02a335aea3df11d46ae0a373d3f26fbd1d208572ecc87e630e618dac693b7af721
-            - --json-events
-          env:
-            HOME: /tmp
-          securityContext: *securityContext
-          probes:
-            liveness: &probe
-              enabled: true
-              custom: true
-              spec:
-                tcpSocket:
-                  port: 4180
-                periodSeconds: 30
-            readiness: *probe
-            startup:
-              enabled: true
-              custom: true
-              spec:
-                tcpSocket:
-                  port: 4180
-                periodSeconds: 5
-                failureThreshold: 60
-          resources:
-            requests:
-              cpu: 10m
-              memory: 32Mi
-            limits:
-              memory: 64Mi
+image:
+  repository: gcr.io/distroless/static-debian12
+  tag: nonroot@sha256:afa5c872c891853ca7fcf1f12c3edb23f7eeef36189728842dd51042ff57f7ab
 
-  service:
-    main:
-      controller: main
-      ports:
-        http:
-          port: 4180
+upstream: https://tee.redpill.ai
 
-  persistence:
-    npm:
-      type: configMap
-      name: private-ai-proxy-npm
-      advancedMounts:
-        main:
-          install:
-            - path: /npm
-              readOnly: true
-    bin:
-      type: emptyDir
-      advancedMounts:
-        main:
-          install:
-            - path: /opt/bin
-          main:
-            - path: /opt/bin
-              readOnly: true
-    tmp:
-      type: emptyDir
-      globalMounts:
-        - path: /tmp
+clientHosts:
+  - private-ai-proxy.private-ai-proxy.svc.cluster.local
+  - private-ai-proxy.private-ai-proxy.svc
+  - private-ai-proxy.private-ai-proxy
+  - private-ai-proxy
+
+requireClaims:
+  - no_unattested_accelerators
+
+acceptSubjects:
+  - app-id:0x89c51ab856bee41efe78c40309a4deb277a02a0f
+
+acceptKmsRootPublicKeys:
+  - 02a335aea3df11d46ae0a373d3f26fbd1d208572ecc87e630e618dac693b7af721
