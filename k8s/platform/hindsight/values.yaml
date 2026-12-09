@@ -24,6 +24,7 @@ hindsight:
             HINDSIGHT_API_LLM_MODEL: claude-sonnet-5-5
             HINDSIGHT_API_LLM_EXTRA_BODY: '{"reasoning_effort":"none"}'
             HINDSIGHT_API_LLM_STRICT_SCHEMA_REFLECT: "false"
+            HINDSIGHT_API_LLM_TRACE_RETENTION_DAYS: "-1"
             HINDSIGHT_API_LLM_TIMEOUT: "300"
             HINDSIGHT_API_RETAIN_LLM_MAX_CONCURRENT: "3"
             HINDSIGHT_API_RETAIN_LLM_INITIAL_BACKOFF: "2.0"
