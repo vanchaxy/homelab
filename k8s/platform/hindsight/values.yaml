@@ -21,8 +21,8 @@ hindsight:
             HINDSIGHT_API_LLM_PROVIDER: openai
             HINDSIGHT_API_LLM_BASE_URL: http://agent-router.agent-router.svc.cluster.local/v1
             HINDSIGHT_API_LLM_API_KEY: unused
-            HINDSIGHT_API_LLM_MODEL: deepseek/deepseek-v4.1-flash-1017
-            HINDSIGHT_API_LLM_EXTRA_BODY: '{"reasoning":{"enabled":false}}'
+            HINDSIGHT_API_LLM_MODEL: claude-sonnet-5-5
+            HINDSIGHT_API_LLM_EXTRA_BODY: '{"reasoning_effort":"none"}'
             HINDSIGHT_API_LLM_TIMEOUT: "300"
             HINDSIGHT_API_RETAIN_LLM_MAX_CONCURRENT: "3"
             HINDSIGHT_API_RETAIN_LLM_INITIAL_BACKOFF: "2.0"
