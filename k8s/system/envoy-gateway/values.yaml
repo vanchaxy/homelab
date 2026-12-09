@@ -11,6 +11,29 @@ gateway-helm:
     envoyGateway:
       extensionApis:
         enableBackend: true
+        enableEnvoyPatchPolicy: true
+      extensionManager:
+        failOpen: true
+        hooks:
+          xdsTranslator:
+            translation:
+              listener:
+                includeAll: true
+              route:
+                includeAll: true
+              cluster:
+                includeAll: true
+              secret:
+                includeAll: true
+            post:
+              - Translation
+              - Cluster
+              - Route
+        service:
+          fqdn:
+            hostname: ai-gateway-controller.agent-router.svc.cluster.local
+            port: 1063
+          timeout: 10s
       provider:
         type: Kubernetes
         kubernetes:

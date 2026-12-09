@@ -1,0 +1,13 @@
+apiVersion: v2
+name: agent-router
+version: 0.0.0
+dependencies:
+  - name: ai-gateway-crds-helm
+    version: v1.3.0
+    repository: oci://docker.io/envoyproxy
+  - name: ai-gateway-helm
+    version: v1.3.0
+    repository: oci://docker.io/envoyproxy
+  - name: helpers
+    version: 0.1.0
+    repository: file://../../../k8s/_helpers

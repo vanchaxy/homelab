@@ -1,0 +1,59 @@
+cliproxy:
+  controllers:
+    main:
+      containers:
+        main:
+          image:
+            repository: docker.io/eceasy/cli-proxy-api
+            tag: v8.1.16@sha256:10db1f4b32dcdbfa1b341a5b3b80260abee71be1b42b3cf10eb846984e08ba7c
+          resources:
+            requests:
+              cpu: 10m
+              memory: 96Mi
+            limits:
+              memory: 96Mi
+
+  service:
+    main:
+      controller: main
+      ports:
+        http:
+          port: 8317
+
+  persistence:
+    auth:
+      enabled: true
+      suffix: auth
+      storageClass: longhorn-ssd
+      size: 1Gi
+      accessMode: ReadWriteOnce
+      globalMounts:
+        - path: /root/.cli-proxy-api
+    config:
+      enabled: true
+      type: configMap
+      identifier: config
+      globalMounts:
+        - path: /CLIProxyAPI/config.yaml
+          subPath: config.yaml
+          readOnly: true
+
+  configMaps:
+    config:
+      enabled: true
+      data:
+        config.yaml: |
+          port: 8317
+          host: ""
+          auth-dir: "/root/.cli-proxy-api"
+          api-keys: []
+          remote-management:
+            allow-remote: false
+            secret-key: ""
+          disable-claude-cloak-mode: false
+
+helpers:
+  backups:
+    - pvcName: cliproxy-auth
+      resticRepoSuffix: cliproxy/auth
+      cacheCapacity: 1Gi
