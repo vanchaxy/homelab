@@ -232,7 +232,7 @@ egressExceptions:
   cliproxy:
     toFQDNs: [s3.eu-central-003.backblazeb2.com, api.anthropic.com, platform.claude.com, api.github.com, github.com, raw.githubusercontent.com, release-assets.githubusercontent.com, registry.npmjs.org, antigravity-hub-auto-updater-974169037036.us-central1.run.app]
   cloudnative-pg:
-    toNamespaces: [immich, kaneo, toloka-torznab]
+    toNamespaces: [hindsight, immich, kaneo, toloka-torznab]
     toEntities: [kube-apiserver]
   core-keeper:
     toFQDNs: [s3.eu-central-003.backblazeb2.com]
@@ -245,7 +245,7 @@ egressExceptions:
   enshrouded:
     toFQDNs: [s3.eu-central-003.backblazeb2.com, '*.steamcontent.com', '*.steamserver.net', api.steamcmd.net, api.steampowered.com, media.steampowered.com, client-update.steamstatic.com, clientconfig.akamai.steamstatic.com, steamconnecttest.com, '*.enshrouded.com', enshrouded-analytics.keengames.com, pypi.org, files.pythonhosted.org]
   envoy-gateway:
-    toNamespaces: [actualbudget, afterlife-tiktok, agent-router, argocd, backrest, crowdsec, donetick, grafana, hermes-karyna, home-infra, immich, kaneo, kube-system, librespeed, longhorn-system, media, paperless-ngx, pocket-id, stalwart, toloka-torznab, versitygw, yamtrack]
+    toNamespaces: [actualbudget, afterlife-tiktok, agent-router, argocd, backrest, crowdsec, donetick, grafana, hermes-karyna, hindsight, home-infra, immich, kaneo, kube-system, librespeed, longhorn-system, media, paperless-ngx, pocket-id, stalwart, toloka-torznab, versitygw, yamtrack]
     toEntities: [kube-apiserver]
     toCIDRs: [10.10.60.1/32]
   external-dns:
@@ -259,9 +259,13 @@ egressExceptions:
     toEntities: [kube-apiserver]
     toFQDNs: [s3.eu-central-003.backblazeb2.com, grafana.com, secure.gravatar.com]
   hermes-karyna:
-    toNamespaces: [cliproxy]
+    toNamespaces: [agent-router, cliproxy, hindsight]
     toFQDNs: [s3.eu-central-003.backblazeb2.com, platform.claude.com, api.github.com, raw.githubusercontent.com, antigravity-hub-auto-updater-974169037036.us-central1.run.app, github.com, registry.npmjs.org, api.telegram.org, cloudflare-dns.com, dns.google, huggingface.co, '*.xethub.hf.co', '*.aws.cdn.hf.co', http-intake.logs.us5.datadoghq.com, query.wikidata.org, rules1.clearurls.xyz, api.anthropic.com, api.open-meteo.com, api.ipify.org, release-assets.githubusercontent.com, www.google.com, cse.google.com, en.wikipedia.org, html.duckduckgo.com, search.brave.com, www.startpage.com]
     toCIDRs: [149.154.166.110/32, 149.154.167.220/32]
+  hindsight:
+    toNamespaces: [agent-router]
+    toEntities: [kube-apiserver]
+    toFQDNs: [s3.eu-central-003.backblazeb2.com]
   icarus:
     toFQDNs: [s3.eu-central-003.backblazeb2.com]
   immich:
@@ -310,7 +314,7 @@ egressExceptions:
     toNamespaces: [envoy-gateway]
     toFQDNs: [s3.eu-central-003.backblazeb2.com, imap.fastmail.com, smtp.fastmail.com, imap.purelymail.com, smtp.purelymail.com, github.com, release-assets.githubusercontent.com, objects.githubusercontent.com]
   telemetry:
-    toNamespaces: [argocd, cert-manager, immich, kaneo, kube-system, longhorn-system, pocket-id, robusta, spegel, toloka-torznab, volsync, crowdsec]
+    toNamespaces: [argocd, cert-manager, crowdsec, hindsight, immich, kaneo, kube-system, longhorn-system, pocket-id, robusta, spegel, toloka-torznab, volsync]
     toEntities: [kube-apiserver, host, remote-node]
     toFQDNs: [api.telegram.org, hc-ping.com, raw.githubusercontent.com, download.db-ip.com]
     toCIDRs: [10.10.60.1/32, 10.255.254.1/32]
@@ -353,6 +357,7 @@ sameNamespaceEgress:
   - generic-device-plugin
   - grafana
   - hermes-karyna
+  - hindsight
   - home-infra
   - icarus
   - immich

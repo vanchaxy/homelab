@@ -220,17 +220,6 @@ hermes-karyna:
       rules:
         - backendRefs:
             - identifier: dashboard
-    hindsight:
-      suffix: hindsight
-      hostnames:
-        - hindsight.ivanchenko.io
-      parentRefs:
-        - name: internal-gw
-          namespace: envoy-gateway
-          sectionName: https
-      rules:
-        - backendRefs:
-            - identifier: hindsight-ui
     wardrobe:
       suffix: wardrobe
       hostnames:
