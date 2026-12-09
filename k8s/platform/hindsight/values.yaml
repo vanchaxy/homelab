@@ -97,6 +97,8 @@ hindsight:
         - backendRefs:
             - identifier: main
               port: 9999
+          timeouts:
+            request: 300s
 
 helpers:
   backups:
