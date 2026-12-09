@@ -9,6 +9,21 @@ spec:
         hostname: {{ $b.hostname }}
         port: {{ $b.port }}
 ---
+{{- if $b.tls }}
+apiVersion: gateway.networking.k8s.io/v1
+kind: BackendTLSPolicy
+metadata:
+  name: {{ $name }}
+spec:
+  targetRefs:
+    - group: gateway.envoyproxy.io
+      kind: Backend
+      name: {{ $name }}
+  validation:
+    wellKnownCACertificates: System
+    hostname: {{ $b.hostname }}
+---
+{{- end }}
 apiVersion: aigateway.envoyproxy.io/v1beta1
 kind: AIServiceBackend
 metadata:
@@ -16,6 +31,9 @@ metadata:
 spec:
   schema:
     name: OpenAI
+    {{- with $b.prefix }}
+    prefix: {{ . }}
+    {{- end }}
   backendRef:
     name: {{ $name }}
     kind: Backend
