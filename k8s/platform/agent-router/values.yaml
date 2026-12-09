@@ -31,6 +31,13 @@ helpers:
       template:
         data:
           apiKey: '{{ .REDPILL_API_KEY.Value }}'
+    - name: gemini-api-key
+      infisical:
+        path: /agent-router
+      template:
+        data:
+          apiKey: '{{ .GEMINI_API_KEY.Value }}'
+          credential: '{{ .GEMINI_API_KEY.Value }}'
     - name: agent-router-mcp-seed
       infisical:
         path: /agent-router
@@ -54,5 +61,12 @@ backends:
     hostname: cliproxy.cliproxy.svc.cluster.local
     port: 8317
     modelPattern: 'claude-.+'
+  gemini:
+    hostname: generativelanguage.googleapis.com
+    port: 443
+    tls: true
+    prefix: /v1beta/openai
+    apiKeySecret: gemini-api-key
+    modelPattern: 'gemini-.+'
 
 requestTimeout: 600s
