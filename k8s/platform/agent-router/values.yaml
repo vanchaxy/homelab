@@ -1,0 +1,58 @@
+ai-gateway-helm:
+  extProc:
+    logFormat: json
+  controller:
+    logFormat: json
+    mutatingWebhook:
+      certManager:
+        enable: true
+      namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: agent-router
+    mcp:
+      sessionEncryption:
+        existingSecret: agent-router-mcp-seed
+    fileIDEncryption:
+      existingSecret: agent-router-file-id-seed
+    resources:
+      requests:
+        cpu: 10m
+        memory: 96Mi
+      limits:
+        memory: 256Mi
+  envoyGateway:
+    namespace: envoy-gateway
+
+helpers:
+  infisicalSecrets:
+    - name: redpill-api-key
+      infisical:
+        path: /agent-router
+      template:
+        data:
+          apiKey: '{{ .REDPILL_API_KEY.Value }}'
+    - name: agent-router-mcp-seed
+      infisical:
+        path: /agent-router
+      template:
+        data:
+          seed: '{{ .MCP_SESSION_SEED.Value }}'
+    - name: agent-router-file-id-seed
+      infisical:
+        path: /agent-router
+      template:
+        data:
+          seed: '{{ .FILE_ID_SEED.Value }}'
+
+backends:
+  redpill:
+    hostname: private-ai-proxy.private-ai-proxy.svc.cluster.local
+    port: 4180
+    apiKeySecret: redpill-api-key
+    modelPattern: '[^/]+/.+'
+  cliproxy:
+    hostname: cliproxy.cliproxy.svc.cluster.local
+    port: 8317
+    modelPattern: 'claude-.+'
+
+requestTimeout: 600s

@@ -1,0 +1,62 @@
+{{- range $name, $b := .Values.backends }}
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: Backend
+metadata:
+  name: {{ $name }}
+spec:
+  endpoints:
+    - fqdn:
+        hostname: {{ $b.hostname }}
+        port: {{ $b.port }}
+---
+apiVersion: aigateway.envoyproxy.io/v1beta1
+kind: AIServiceBackend
+metadata:
+  name: {{ $name }}
+spec:
+  schema:
+    name: OpenAI
+  backendRef:
+    name: {{ $name }}
+    kind: Backend
+    group: gateway.envoyproxy.io
+---
+{{- with $b.apiKeySecret }}
+apiVersion: aigateway.envoyproxy.io/v1beta1
+kind: BackendSecurityPolicy
+metadata:
+  name: {{ $name }}
+spec:
+  targetRefs:
+    - group: aigateway.envoyproxy.io
+      kind: AIServiceBackend
+      name: {{ $name }}
+  type: APIKey
+  apiKey:
+    secretRef:
+      name: {{ . }}
+---
+{{- end }}
+{{- end }}
+apiVersion: aigateway.envoyproxy.io/v1beta1
+kind: AIGatewayRoute
+metadata:
+  name: agent-router
+spec:
+  parentRefs:
+    - name: agent-router
+      kind: Gateway
+      group: gateway.networking.k8s.io
+  rules:
+    {{- range $name, $b := .Values.backends }}
+    - name: {{ $name }}
+      matches:
+        - headers:
+            - type: RegularExpression
+              name: x-ai-eg-model
+              value: {{ $b.modelPattern | quote }}
+      backendRefs:
+        - name: {{ $name }}
+      timeouts:
+        request: {{ $.Values.requestTimeout }}
+    {{- end }}

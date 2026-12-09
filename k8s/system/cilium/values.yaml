@@ -213,6 +213,9 @@ egressExceptions:
   actualbudget:
     toNamespaces: [envoy-gateway, pocket-id]
     toFQDNs: [s3.eu-central-003.backblazeb2.com, api.monobank.ua, bankaccountdata.gocardless.com, query2.finance.yahoo.com]
+  agent-router:
+    toNamespaces: [envoy-gateway, private-ai-proxy, cliproxy]
+    toEntities: [kube-apiserver]
   amdgpu:
     toEntities: [kube-apiserver]
   argocd:
@@ -225,6 +228,8 @@ egressExceptions:
   cert-manager:
     toEntities: [kube-apiserver]
     toFQDNs: [acme-v02.api.letsencrypt.org, api.cloudflare.com, '*.ns.cloudflare.com', cloudflare-dns.com]
+  cliproxy:
+    toFQDNs: [s3.eu-central-003.backblazeb2.com, api.anthropic.com, platform.claude.com, api.github.com, github.com, raw.githubusercontent.com, release-assets.githubusercontent.com, registry.npmjs.org, antigravity-hub-auto-updater-974169037036.us-central1.run.app]
   cloudnative-pg:
     toNamespaces: [immich, kaneo, toloka-torznab]
     toEntities: [kube-apiserver]
@@ -239,7 +244,7 @@ egressExceptions:
   enshrouded:
     toFQDNs: [s3.eu-central-003.backblazeb2.com, '*.steamcontent.com', '*.steamserver.net', api.steamcmd.net, api.steampowered.com, media.steampowered.com, client-update.steamstatic.com, clientconfig.akamai.steamstatic.com, steamconnecttest.com, '*.enshrouded.com', enshrouded-analytics.keengames.com, pypi.org, files.pythonhosted.org]
   envoy-gateway:
-    toNamespaces: [actualbudget, afterlife-tiktok, argocd, backrest, crowdsec, donetick, grafana, hermes-karyna, home-infra, immich, kaneo, kube-system, librespeed, longhorn-system, media, paperless-ngx, pocket-id, stalwart, toloka-torznab, versitygw, yamtrack]
+    toNamespaces: [actualbudget, afterlife-tiktok, agent-router, argocd, backrest, crowdsec, donetick, grafana, hermes-karyna, home-infra, immich, kaneo, kube-system, librespeed, longhorn-system, media, paperless-ngx, pocket-id, stalwart, toloka-torznab, versitygw, yamtrack]
     toEntities: [kube-apiserver]
     toCIDRs: [10.10.60.1/32]
   external-dns:
@@ -253,6 +258,7 @@ egressExceptions:
     toEntities: [kube-apiserver]
     toFQDNs: [s3.eu-central-003.backblazeb2.com, grafana.com, secure.gravatar.com]
   hermes-karyna:
+    toNamespaces: [cliproxy]
     toFQDNs: [s3.eu-central-003.backblazeb2.com, platform.claude.com, api.github.com, raw.githubusercontent.com, antigravity-hub-auto-updater-974169037036.us-central1.run.app, github.com, registry.npmjs.org, api.telegram.org, cloudflare-dns.com, dns.google, huggingface.co, '*.xethub.hf.co', '*.aws.cdn.hf.co', http-intake.logs.us5.datadoghq.com, query.wikidata.org, rules1.clearurls.xyz, api.anthropic.com, api.open-meteo.com, api.ipify.org, release-assets.githubusercontent.com, www.google.com, cse.google.com, en.wikipedia.org, html.duckduckgo.com, search.brave.com, www.startpage.com]
     toCIDRs: [149.154.166.110/32, 149.154.167.220/32]
   icarus:
@@ -289,6 +295,8 @@ egressExceptions:
   pocket-id:
     toEntities: [kube-apiserver]
     toFQDNs: [s3.eu-central-003.backblazeb2.com, api.github.com, analytics.pocket-id.org, cdn.jsdelivr.net]
+  private-ai-proxy:
+    toFQDNs: [tee.redpill.ai, pccs.phala.network, registry.npmjs.org]
   robusta:
     toNamespaces: [telemetry]
     toEntities: [kube-apiserver]
@@ -324,11 +332,13 @@ egressExceptions:
 sameNamespaceEgress:
   - abiotic-factor
   - actualbudget
+  - agent-router
   - amdgpu
   - argocd
   - backrest
   - cert-manager
   - cilium
+  - cliproxy
   - cloudnative-pg
   - core-keeper
   - crowdsec
@@ -358,6 +368,7 @@ sameNamespaceEgress:
   - paperless-ngx
   - pasport
   - pocket-id
+  - private-ai-proxy
   - robusta
   - satisfactory
   - spegel

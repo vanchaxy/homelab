@@ -132,6 +132,7 @@ hermes-karyna:
                 failureThreshold: 40
 
     cliproxy:
+      replicas: 0
       containers:
         main:
           image:
@@ -187,7 +188,8 @@ hermes-karyna:
     cliproxy:
       controller: cliproxy
       suffix: cliproxy
-      type: ClusterIP
+      type: ExternalName
+      externalName: cliproxy.cliproxy.svc.cluster.local
       ports:
         http:
           port: 8317
