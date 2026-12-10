@@ -142,9 +142,7 @@ hermes-karyna:
   persistence:
     data:
       enabled: true
-      storageClass: longhorn-ssd
-      size: 10Gi
-      accessMode: ReadWriteOnce
+      existingClaim: hermes-karyna-data
       advancedMounts:
         hermes:
           main:
