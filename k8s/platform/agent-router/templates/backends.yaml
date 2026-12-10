@@ -38,6 +38,11 @@ spec:
     name: {{ $name }}
     kind: Backend
     group: gateway.envoyproxy.io
+  {{- with $b.removeHeaders }}
+  headerMutation:
+    remove:
+      {{- toYaml . | nindent 6 }}
+  {{- end }}
 ---
 {{- with $b.apiKeySecret }}
 apiVersion: aigateway.envoyproxy.io/v1beta1

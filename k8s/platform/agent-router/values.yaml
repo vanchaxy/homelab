@@ -130,6 +130,8 @@ backends:
     tls: true
     prefix: /v1
     apiKeySecret: confidential-ai-api-key
+    removeHeaders:
+      - x-forwarded-for
     models:
       - name: deepseek-v4.1-flash@confidential
         upstream: deepseek-ai/DeepSeek-V4.1-Flash-1017
