@@ -72,8 +72,10 @@ helpers:
 
 backends:
   redpill:
-    hostname: private-ai-proxy.private-ai-proxy.svc.cluster.local
-    port: 4180
+    hostname: tee.redpill.ai
+    port: 443
+    tls: true
+    prefix: /v1
     apiKeySecret: redpill-api-key
     modelPattern: '[^/@]+/[^@]+'
     models:

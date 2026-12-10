@@ -1,9 +1,0 @@
-apiVersion: v1
-kind: ConfigMap
-metadata:
-  name: private-ai-proxy-npm
-data:
-  package.json: |
-{{ .Files.Get "files/package.json" | indent 4 }}
-  package-lock.json: |
-{{ .Files.Get "files/package-lock.json" | indent 4 }}

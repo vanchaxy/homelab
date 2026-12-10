@@ -27,7 +27,6 @@ hermes-karyna:
             HINDSIGHT_MODE: local_external
             HINDSIGHT_API_URL: http://hindsight.hindsight.svc.cluster.local:8888
             HINDSIGHT_BANK_ID: karyna
-            SEARXNG_URL: http://hermes-karyna-searxng:8080
             HERMES_TELEGRAM_MEDIA_BATCH_DELAY_SECONDS: "2"
             HERMES_DASHBOARD: "1"
             HERMES_DASHBOARD_HOST: 0.0.0.0
@@ -100,108 +99,7 @@ hermes-karyna:
                   port: 8080
                 periodSeconds: 15
 
-    hindsight:
-      pod:
-        securityContext:
-          fsGroup: 1000
-          fsGroupChangePolicy: "OnRootMismatch"
-          runAsUser: 1000
-          runAsGroup: 1000
-      containers:
-        main:
-          image:
-            repository: ghcr.io/vectorize-io/hindsight
-            tag: 1.2.3@sha256:601cfdd1bd3f6053864c6458ee15259f065a01a3f83090b56a8ae57db67f8f38
-          env:
-            HINDSIGHT_API_WORKER_ID: hermes-karyna-hindsight
-            HINDSIGHT_API_LLM_PROVIDER: claude-code
-            HINDSIGHT_API_LLM_MODEL: claude-sonnet-5
-            HINDSIGHT_API_LLM_API_KEY:
-              valueFrom:
-                secretKeyRef:
-                  name: hermes-karyna-secret
-                  key: CLAUDE_CODE_OAUTH_TOKEN
-            HINDSIGHT_API_RETAIN_LLM_MAX_CONCURRENT: "3"
-            HINDSIGHT_API_RETAIN_LLM_INITIAL_BACKOFF: "2.0"
-            HINDSIGHT_API_RETAIN_LLM_MAX_BACKOFF: "120.0"
-            HINDSIGHT_API_CONSOLIDATION_LLM_PARALLELISM: "2"
-            HINDSIGHT_API_LLM_OUTPUT_LANGUAGE: English
-            HINDSIGHT_API_EMBEDDINGS_LOCAL_MODEL: BAAI/bge-m3
-            HINDSIGHT_API_RERANKER_PROVIDER: rrf
-            HINDSIGHT_API_RERANKER_LOCAL_MODEL: BAAI/bge-reranker-v2-m3
-            HINDSIGHT_API_TEXT_SEARCH_EXTENSION: native
-            HINDSIGHT_API_TEXT_SEARCH_EXTENSION_NATIVE_LANGUAGE: english
-          envFrom:
-            - secretRef:
-                name: hermes-karyna-secret
-          resources:
-            requests:
-              cpu: 10m
-              memory: 5Gi
-            limits:
-              memory: 5Gi
-          probes:
-            liveness:
-              enabled: true
-              custom: true
-              spec:
-                httpGet:
-                  path: /health
-                  port: 8888
-                initialDelaySeconds: 120
-                periodSeconds: 30
-                failureThreshold: 5
-            readiness:
-              enabled: true
-              custom: true
-              spec:
-                httpGet:
-                  path: /health
-                  port: 8888
-                initialDelaySeconds: 60
-                periodSeconds: 15
-                failureThreshold: 40
-
-    cliproxy:
-      replicas: 0
-      containers:
-        main:
-          image:
-            repository: docker.io/eceasy/cli-proxy-api
-            tag: v8.1.17@sha256:e82783f73cfa5032d0b8f6c028117574b2d1c2ddca22b3f00aff41708d3e03ac
-          resources:
-            requests:
-              cpu: 10m
-              memory: 96Mi
-            limits:
-              memory: 96Mi
-
-    searxng:
-      containers:
-        main:
-          image:
-            repository: docker.io/searxng/searxng
-            tag: 2026.8.4-c63835bd2@sha256:f4c8e59de166ed71f6380c0847c312ca51f0d41996e31d0559163b6b09ecde52
-          env:
-            SEARXNG_BASE_URL: http://hermes-karyna-searxng:8080/
-          envFrom:
-            - secretRef:
-                name: hermes-karyna-secret
-          resources:
-            requests:
-              cpu: 10m
-              memory: 192Mi
-            limits:
-              memory: 192Mi
-
   service:
-    hindsight:
-      controller: hindsight
-      suffix: hindsight
-      type: ClusterIP
-      ports:
-        http:
-          port: 8888
     dashboard:
       controller: hermes
       suffix: dashboard
@@ -209,28 +107,6 @@ hermes-karyna:
       ports:
         http:
           port: 9119
-    searxng:
-      controller: searxng
-      suffix: searxng
-      type: ClusterIP
-      ports:
-        http:
-          port: 8080
-    cliproxy:
-      controller: cliproxy
-      suffix: cliproxy
-      type: ExternalName
-      externalName: cliproxy.cliproxy.svc.cluster.local
-      ports:
-        http:
-          port: 8317
-    hindsight-ui:
-      controller: hindsight
-      suffix: hindsight-ui
-      type: ClusterIP
-      ports:
-        http:
-          port: 9999
     wardrobe:
       controller: hermes
       suffix: wardrobe
@@ -276,24 +152,6 @@ hermes-karyna:
           browser:
             - path: /opt/data
               readOnly: true
-    hindsight-data:
-      enabled: true
-      storageClass: longhorn-ssd
-      size: 10Gi
-      accessMode: ReadWriteOnce
-      advancedMounts:
-        hindsight:
-          main:
-            - path: /home/hindsight/.pg0
-    hindsight-cache:
-      enabled: true
-      storageClass: longhorn-ssd
-      size: 10Gi
-      accessMode: ReadWriteOnce
-      advancedMounts:
-        hindsight:
-          main:
-            - path: /home/hindsight/.cache
     assistant:
       enabled: true
       type: custom
@@ -322,70 +180,6 @@ hermes-karyna:
           main:
             - path: /etc/cont-init.d
               readOnly: true
-    cliproxy-auth:
-      enabled: true
-      storageClass: longhorn-ssd
-      size: 1Gi
-      accessMode: ReadWriteOnce
-      advancedMounts:
-        cliproxy:
-          main:
-            - path: /root/.cli-proxy-api
-    cliproxy-config:
-      enabled: true
-      type: configMap
-      name: hermes-karyna-cliproxy
-      advancedMounts:
-        cliproxy:
-          main:
-            - path: /CLIProxyAPI/config.yaml
-              subPath: config.yaml
-              readOnly: true
-    searxng-config:
-      enabled: true
-      type: configMap
-      name: hermes-karyna-searxng
-      advancedMounts:
-        searxng:
-          main:
-            - path: /etc/searxng/settings.yml
-              subPath: settings.yml
-              readOnly: true
-    searxng-cache:
-      enabled: true
-      type: emptyDir
-      advancedMounts:
-        searxng:
-          main:
-            - path: /var/cache/searxng
-  configMaps:
-    cliproxy:
-      enabled: true
-      suffix: cliproxy
-      data:
-        config.yaml: |
-          port: 8317
-          host: ""
-          auth-dir: "/root/.cli-proxy-api"
-          api-keys: []
-          remote-management:
-            allow-remote: false
-            secret-key: ""
-          disable-claude-cloak-mode: false
-    searxng:
-      enabled: true
-      suffix: searxng
-      data:
-        settings.yml: |
-          use_default_settings: true
-          server:
-            limiter: false
-            image_proxy: false
-          search:
-            formats:
-              - html
-              - json
-
 helpers:
   ghcrSecret:
     enabled: true
@@ -403,13 +197,3 @@ helpers:
         runAsGroup: 10000
         runAsNonRoot: true
         runAsUser: 10000
-    - pvcName: hermes-karyna-hindsight-data
-      resticRepoSuffix: hermes-karyna/hindsight
-      moverSecurityContext:
-        fsGroup: 1000
-        runAsGroup: 1000
-        runAsNonRoot: true
-        runAsUser: 1000
-    - pvcName: hermes-karyna-cliproxy-auth
-      resticRepoSuffix: hermes-karyna/cliproxy-auth
-      cacheCapacity: 1Gi
