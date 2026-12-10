@@ -1,17 +1,68 @@
 cliproxy:
   controllers:
     main:
+      initContainers:
+        config:
+          image:
+            repository: docker.io/library/python
+            tag: 3.14-alpine@sha256:612257d84643cd0004760235eac1b33ca0b4b7d45910a9644033020e9a316487
+          command: [python3, -c]
+          args:
+            - |
+              import os, secrets
+              key = secrets.token_urlsafe(32)
+              src = open("/template/config.yaml").read()
+              assert 'secret-key: ""' in src
+              open("/run/cliproxy/config.yaml", "w").write(src.replace('secret-key: ""', 'secret-key: "' + key + '"', 1))
+              path = "/run/cliproxy/management-key"
+              with open(path, "w") as f:
+                  f.write(key)
+              os.chown(path, 65534, 65534)
+              os.chmod(path, 0o400)
       containers:
         main:
           image:
             repository: docker.io/eceasy/cli-proxy-api
             tag: v8.1.17@sha256:e82783f73cfa5032d0b8f6c028117574b2d1c2ddca22b3f00aff41708d3e03ac
+          command: [./CLIProxyAPI, -config, /run/cliproxy/config.yaml]
           resources:
             requests:
               cpu: 10m
               memory: 96Mi
             limits:
               memory: 96Mi
+        exporter:
+          image:
+            repository: docker.io/library/python
+            tag: 3.14-alpine@sha256:612257d84643cd0004760235eac1b33ca0b4b7d45910a9644033020e9a316487
+          command: [python3, /exporter/cliproxy-exporter.py]
+          env:
+            PYTHONUNBUFFERED: "1"
+          ports:
+            - name: metrics
+              containerPort: 9100
+          probes:
+            readiness:
+              enabled: true
+              custom: true
+              spec:
+                httpGet:
+                  path: /healthz
+                  port: 9100
+          securityContext:
+            runAsUser: 65534
+            runAsGroup: 65534
+            runAsNonRoot: true
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+          resources:
+            requests:
+              cpu: 5m
+              memory: 24Mi
+            limits:
+              memory: 64Mi
 
   service:
     main:
@@ -27,16 +78,42 @@ cliproxy:
       storageClass: longhorn-ssd
       size: 1Gi
       accessMode: ReadWriteOnce
-      globalMounts:
-        - path: /root/.cli-proxy-api
+      advancedMounts:
+        main:
+          main:
+            - path: /root/.cli-proxy-api
     config:
       enabled: true
       type: configMap
       identifier: config
-      globalMounts:
-        - path: /CLIProxyAPI/config.yaml
-          subPath: config.yaml
-          readOnly: true
+      advancedMounts:
+        main:
+          config:
+            - path: /template
+              readOnly: true
+    runtime:
+      enabled: true
+      type: emptyDir
+      medium: Memory
+      sizeLimit: 1Mi
+      advancedMounts:
+        main:
+          config:
+            - path: /run/cliproxy
+          main:
+            - path: /run/cliproxy
+          exporter:
+            - path: /run/cliproxy
+              readOnly: true
+    exporter:
+      enabled: true
+      type: configMap
+      name: cliproxy-exporter
+      advancedMounts:
+        main:
+          exporter:
+            - path: /exporter
+              readOnly: true
 
   configMaps:
     config:
@@ -50,6 +127,7 @@ cliproxy:
           remote-management:
             allow-remote: false
             secret-key: ""
+            disable-control-panel: true
           disable-claude-cloak-mode: false
 
 helpers:

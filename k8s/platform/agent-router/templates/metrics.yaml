@@ -1,0 +1,13 @@
+apiVersion: operator.victoriametrics.com/v1beta1
+kind: VMPodScrape
+metadata:
+  name: agent-router-genai
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: envoy
+      gateway.envoyproxy.io/owning-gateway-name: agent-router
+  podMetricsEndpoints:
+    - portNumber: 1064
+      path: /metrics
+      interval: 30s

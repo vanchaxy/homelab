@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: cliproxy-exporter
+data:
+  cliproxy-exporter.py: |
+{{ .Files.Get "files/cliproxy-exporter.py" | indent 4 }}
+---
+apiVersion: operator.victoriametrics.com/v1beta1
+kind: VMPodScrape
+metadata:
+  name: cliproxy-exporter
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: cliproxy
+  podMetricsEndpoints:
+    - port: metrics
+      interval: 60s
