@@ -140,3 +140,9 @@ backends:
         upstream: deepseek-ai/DeepSeek-V4.1-Flash-1017
 
 requestTimeout: 600s
+
+llmRerank:
+  image:
+    repository: docker.io/library/python
+    tag: 3.14-alpine@sha256:612257d84643cd0004760235eac1b33ca0b4b7d45910a9644033020e9a316487
+  model: claude-sonnet-5-5
