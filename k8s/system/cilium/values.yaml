@@ -216,7 +216,7 @@ egressExceptions:
   agent-router:
     toNamespaces: [envoy-gateway, private-ai-proxy, cliproxy]
     toEntities: [kube-apiserver]
-    toFQDNs: [generativelanguage.googleapis.com]
+    toFQDNs: [generativelanguage.googleapis.com, api.deepseek.com, llm.chutes.ai, api.confidential.ai]
   amdgpu:
     toEntities: [kube-apiserver]
   argocd:
