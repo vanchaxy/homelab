@@ -214,9 +214,9 @@ egressExceptions:
     toNamespaces: [envoy-gateway, pocket-id]
     toFQDNs: [s3.eu-central-003.backblazeb2.com, api.monobank.ua, bankaccountdata.gocardless.com, query2.finance.yahoo.com]
   agent-router:
-    toNamespaces: [envoy-gateway, private-ai-proxy, cliproxy]
+    toNamespaces: [envoy-gateway, cliproxy]
     toEntities: [kube-apiserver]
-    toFQDNs: [generativelanguage.googleapis.com, api.deepseek.com, llm.chutes.ai, api.confidential.ai]
+    toFQDNs: [tee.redpill.ai, generativelanguage.googleapis.com, api.deepseek.com, llm.chutes.ai, api.confidential.ai]
   amdgpu:
     toEntities: [kube-apiserver]
   argocd:
@@ -259,8 +259,8 @@ egressExceptions:
     toEntities: [kube-apiserver]
     toFQDNs: [s3.eu-central-003.backblazeb2.com, grafana.com, secure.gravatar.com]
   hermes-karyna:
-    toNamespaces: [agent-router, cliproxy, hindsight]
-    toFQDNs: [s3.eu-central-003.backblazeb2.com, platform.claude.com, api.github.com, raw.githubusercontent.com, antigravity-hub-auto-updater-974169037036.us-central1.run.app, github.com, registry.npmjs.org, api.telegram.org, cloudflare-dns.com, dns.google, huggingface.co, '*.xethub.hf.co', '*.aws.cdn.hf.co', http-intake.logs.us5.datadoghq.com, query.wikidata.org, rules1.clearurls.xyz, api.anthropic.com, api.open-meteo.com, api.ipify.org, release-assets.githubusercontent.com, www.google.com, cse.google.com, en.wikipedia.org, html.duckduckgo.com, search.brave.com, www.startpage.com]
+    toNamespaces: [agent-router, hindsight]
+    toFQDNs: [s3.eu-central-003.backblazeb2.com, api.telegram.org, cloudflare-dns.com, dns.google, api.open-meteo.com, github.com, api.github.com, raw.githubusercontent.com, release-assets.githubusercontent.com, registry.npmjs.org, pypi.org, files.pythonhosted.org]
     toCIDRs: [149.154.166.110/32, 149.154.167.220/32]
   hindsight:
     toNamespaces: [agent-router]
@@ -300,8 +300,6 @@ egressExceptions:
   pocket-id:
     toEntities: [kube-apiserver]
     toFQDNs: [s3.eu-central-003.backblazeb2.com, api.github.com, analytics.pocket-id.org, cdn.jsdelivr.net]
-  private-ai-proxy:
-    toFQDNs: [tee.redpill.ai, pccs.phala.network, registry.npmjs.org]
   robusta:
     toNamespaces: [telemetry]
     toEntities: [kube-apiserver]
@@ -374,7 +372,6 @@ sameNamespaceEgress:
   - paperless-ngx
   - pasport
   - pocket-id
-  - private-ai-proxy
   - robusta
   - satisfactory
   - spegel

@@ -193,55 +193,7 @@ vector:
         read_from: beginning
       internal_metrics:
         type: internal_metrics
-      private_ai_proxy:
-        type: kubernetes_logs
-        extra_label_selector: app.kubernetes.io/name=private-ai-proxy
     transforms:
-      private_ai_proxy_events:
-        type: remap
-        inputs:
-          - private_ai_proxy
-        source: |2
-
-          e = {}
-          msg = to_string(.message) ?? ""
-          if starts_with(msg, "{") {
-            parsed = parse_json(msg) ?? {}
-            if is_object(parsed) {
-              e = object!(parsed)
-            }
-          }
-          verified = "none"
-          if e.verified == true {
-            verified = "true"
-          } else if e.verified == false {
-            verified = "false"
-          } else if e.receipt_id != null {
-            verified = "pending"
-          }
-          . = {
-            "type": to_string(e.type) ?? "",
-            "method": to_string(e.method) ?? "",
-            "status": to_string(e.status) ?? "",
-            "verified": verified
-          }
-      private_ai_proxy_requests:
-        type: filter
-        inputs:
-          - private_ai_proxy_events
-        condition: .type == "request_complete"
-      private_ai_proxy_metrics:
-        type: log_to_metric
-        inputs:
-          - private_ai_proxy_requests
-        metrics:
-          - type: counter
-            field: type
-            name: private_ai_proxy_requests_total
-            tags:
-              method: '{{ "{{ method }}" }}'
-              status: '{{ "{{ status }}" }}'
-              verified: '{{ "{{ verified }}" }}'
       select:
         type: filter
         inputs:
@@ -367,7 +319,6 @@ vector:
         type: prometheus_exporter
         inputs:
           - internal_metrics
-          - private_ai_proxy_metrics
         address: 0.0.0.0:9090
   podMonitor:
     enabled: true

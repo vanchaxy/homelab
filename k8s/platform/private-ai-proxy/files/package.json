@@ -1,7 +1,0 @@
-{
-  "name": "private-ai-proxy-runtime",
-  "private": true,
-  "dependencies": {
-    "private-ai-proxy": "0.14.0"
-  }
-}
