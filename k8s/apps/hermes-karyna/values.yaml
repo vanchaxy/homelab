@@ -8,7 +8,7 @@ hermes-karyna:
         main:
           image: &hermesImage
             repository: ghcr.io/vanchaxy/hermes-karyna
-            tag: sha-da737d1
+            tag: sha-c320fe6
           env:
             TZ: Europe/Prague
             HINDSIGHT_MODE: local_external
@@ -19,9 +19,26 @@ hermes-karyna:
             HERMES_DASHBOARD: "1"
             HERMES_DASHBOARD_HOST: 0.0.0.0
             HERMES_DASHBOARD_PORT: "9119"
-          envFrom:
-            - secretRef:
-                name: hermes-karyna-secret
+            TELEGRAM_BOT_TOKEN:
+              valueFrom:
+                secretKeyRef:
+                  name: hermes-karyna-secret
+                  key: TELEGRAM_BOT_TOKEN
+            TELEGRAM_ALLOWED_USERS:
+              valueFrom:
+                secretKeyRef:
+                  name: hermes-karyna-secret
+                  key: TELEGRAM_ALLOWED_USERS
+            HERMES_DASHBOARD_BASIC_AUTH_USERNAME:
+              valueFrom:
+                secretKeyRef:
+                  name: hermes-karyna-secret
+                  key: HERMES_DASHBOARD_BASIC_AUTH_USERNAME
+            HERMES_DASHBOARD_BASIC_AUTH_PASSWORD:
+              valueFrom:
+                secretKeyRef:
+                  name: hermes-karyna-secret
+                  key: HERMES_DASHBOARD_BASIC_AUTH_PASSWORD
           resources:
             requests:
               cpu: 10m
