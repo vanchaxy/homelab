@@ -4,6 +4,15 @@ hermes-karyna:
       pod:
         imagePullSecrets:
           - name: ghcr-login-secret
+      initContainers:
+        cont-init:
+          image:
+            repository: docker.io/nousresearch/hermes-agent
+            tag: v0.22.5@sha256:9c5561579f3ffdf333401797094ac3a743738d6c25d40f4331c7bf77b694238d
+          command:
+            - sh
+            - -c
+            - cp -a /etc/cont-init.d/. /cont-init/ && cp /opt/assistant/boot/03-assistant /cont-init/03-assistant && chmod 0755 /cont-init/03-assistant
       containers:
         main:
           image: &hermesImage
@@ -297,11 +306,21 @@ hermes-karyna:
           main:
             - path: /opt/assistant
               readOnly: true
-            - path: /etc/cont-init.d/03-assistant
-              subPath: boot/03-assistant
+          cont-init:
+            - path: /opt/assistant
               readOnly: true
           browser:
             - path: /opt/assistant
+              readOnly: true
+    cont-init:
+      enabled: true
+      type: emptyDir
+      advancedMounts:
+        hermes:
+          cont-init:
+            - path: /cont-init
+          main:
+            - path: /etc/cont-init.d
               readOnly: true
     cliproxy-auth:
       enabled: true
