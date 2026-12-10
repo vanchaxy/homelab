@@ -152,7 +152,7 @@ hermes-karyna:
       type: custom
       volumeSpec:
         image:
-          reference: ghcr.io/vanchaxy/hermes-karyna/assistant:sha-6b60df8
+          reference: ghcr.io/vanchaxy/hermes-karyna/assistant:sha-481d7ff
           pullPolicy: IfNotPresent
       advancedMounts:
         hermes:
