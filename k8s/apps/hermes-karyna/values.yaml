@@ -28,9 +28,6 @@ hermes-karyna:
             HINDSIGHT_API_URL: http://hindsight.hindsight.svc.cluster.local:8888
             HINDSIGHT_BANK_ID: karyna
             HERMES_TELEGRAM_MEDIA_BATCH_DELAY_SECONDS: "2"
-            HERMES_DASHBOARD: "1"
-            HERMES_DASHBOARD_HOST: 0.0.0.0
-            HERMES_DASHBOARD_PORT: "9119"
             TELEGRAM_BOT_TOKEN:
               valueFrom:
                 secretKeyRef:
@@ -155,7 +152,7 @@ hermes-karyna:
       type: custom
       volumeSpec:
         image:
-          reference: ghcr.io/vanchaxy/hermes-karyna/assistant:sha-c7d076f
+          reference: ghcr.io/vanchaxy/hermes-karyna/assistant:sha-6b60df8
           pullPolicy: IfNotPresent
       advancedMounts:
         hermes:
