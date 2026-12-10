@@ -39,7 +39,13 @@ hindsight:
             HINDSIGHT_API_EMBEDDINGS_OPENAI_BATCH_SIZE: "32"
             HINDSIGHT_API_EMBEDDINGS_QUERY_PREFIX: "Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery:"
             HINDSIGHT_API_ENABLE_GRAPH_RETRIEVAL: "false"
-            HINDSIGHT_API_RERANKER_PROVIDER: rrf
+            HINDSIGHT_API_RERANKER_PROVIDER: cohere
+            HINDSIGHT_API_RERANKER_COHERE_BASE_URL: http://llm-rerank.agent-router.svc.cluster.local:8080/v1/rerank
+            HINDSIGHT_API_RERANKER_COHERE_API_KEY: unused
+            HINDSIGHT_API_RERANKER_COHERE_MODEL: claude-sonnet-5-5
+            HINDSIGHT_API_RERANKER_COHERE_TIMEOUT: "20"
+            HINDSIGHT_API_RERANKER_MAX_CANDIDATES: "60"
+            HINDSIGHT_API_RERANKER_1_PROVIDER: rrf
             HINDSIGHT_API_TEXT_SEARCH_EXTENSION: native
             HINDSIGHT_API_TEXT_SEARCH_EXTENSION_NATIVE_LANGUAGE: english
           resources:
