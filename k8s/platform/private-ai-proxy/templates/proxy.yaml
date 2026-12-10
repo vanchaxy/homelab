@@ -122,9 +122,15 @@ spec:
               port: http
             periodSeconds: 30
           livenessProbe:
-            tcpSocket:
+            httpGet:
+              path: /v1/models
               port: http
-            periodSeconds: 30
+              httpHeaders:
+                - name: Host
+                  value: private-ai-proxy
+            periodSeconds: 60
+            timeoutSeconds: 15
+            failureThreshold: 3
           resources:
             requests:
               cpu: 10m

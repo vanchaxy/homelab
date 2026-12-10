@@ -38,6 +38,18 @@ helpers:
         data:
           apiKey: '{{ .GEMINI_API_KEY.Value }}'
           credential: '{{ .GEMINI_API_KEY.Value }}'
+    - name: deepseek-api-key
+      infisical:
+        path: /agent-router
+      template:
+        data:
+          apiKey: '{{ .DEEPSEEK_API_KEY.Value }}'
+    - name: chutes-api-key
+      infisical:
+        path: /agent-router
+      template:
+        data:
+          apiKey: '{{ .CHUTES_API_KEY.Value }}'
     - name: agent-router-mcp-seed
       infisical:
         path: /agent-router
@@ -56,11 +68,23 @@ backends:
     hostname: private-ai-proxy.private-ai-proxy.svc.cluster.local
     port: 4180
     apiKeySecret: redpill-api-key
-    modelPattern: '[^/]+/.+'
+    modelPattern: '[^/@]+/[^@]+'
+    models:
+      - qwen/qwen3-embedding-8b
+      - deepseek/deepseek-v4.1-flash-1017
+      - z-ai/glm-5.3
+      - qwen/qwen4-35b-a3b
+      - google/gemma-4-31b-it
   cliproxy:
     hostname: cliproxy.cliproxy.svc.cluster.local
     port: 8317
     modelPattern: 'claude-.+'
+    models:
+      - claude-opus-5-5
+      - claude-sonnet-5-5
+      - claude-sonnet-5
+      - claude-haiku-5-5
+      - claude-haiku-4-5-20251001
   gemini:
     hostname: generativelanguage.googleapis.com
     port: 443
@@ -68,5 +92,31 @@ backends:
     prefix: /v1beta/openai
     apiKeySecret: gemini-api-key
     modelPattern: 'gemini-.+'
+    models:
+      - gemini-3.5-flash-lite
+  deepseek:
+    hostname: api.deepseek.com
+    port: 443
+    tls: true
+    prefix: /v1
+    apiKeySecret: deepseek-api-key
+    models:
+      - name: deepseek-flash@deepseek
+        upstream: deepseek-flash
+      - name: deepseek-v4-pro@deepseek
+        upstream: deepseek-v4-pro
+  chutes:
+    hostname: llm.chutes.ai
+    port: 443
+    tls: true
+    prefix: /v1
+    apiKeySecret: chutes-api-key
+    models:
+      - name: qwen4-35b-a3b@chutes
+        upstream: Qwen/Qwen4-35B-A3B-TEE
+      - name: deepseek-v4-flash-0731@chutes
+        upstream: deepseek-ai/DeepSeek-V4-Flash-0731-TEE
+      - name: glm-5.1@chutes
+        upstream: zai-org/GLM-5.1-TEE
 
 requestTimeout: 600s
