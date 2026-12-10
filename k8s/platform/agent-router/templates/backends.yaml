@@ -72,40 +72,15 @@ spec:
       group: gateway.networking.k8s.io
   rules:
     {{- range $name, $b := .Values.backends }}
-    {{- $plain := list }}
-    {{- range $b.models }}
-    {{- if kindIs "string" . }}
-    {{- $plain = append $plain . }}
-    {{- else }}
+    {{- range $alias, $upstream := $b.models }}
     - matches:
         - headers:
             - type: Exact
               name: x-ai-eg-model
-              value: {{ .name | quote }}
+              value: {{ $alias | quote }}
       backendRefs:
         - name: {{ $name }}
-          modelNameOverride: {{ .upstream | quote }}
-      timeouts:
-        request: {{ $.Values.requestTimeout }}
-    {{- end }}
-    {{- end }}
-    {{- if or $plain $b.modelPattern }}
-    - name: {{ $name }}
-      matches:
-        {{- range $plain }}
-        - headers:
-            - type: Exact
-              name: x-ai-eg-model
-              value: {{ . | quote }}
-        {{- end }}
-        {{- with $b.modelPattern }}
-        - headers:
-            - type: RegularExpression
-              name: x-ai-eg-model
-              value: {{ . | quote }}
-        {{- end }}
-      backendRefs:
-        - name: {{ $name }}
+          modelNameOverride: {{ $upstream | quote }}
       timeouts:
         request: {{ $.Values.requestTimeout }}
     {{- end }}

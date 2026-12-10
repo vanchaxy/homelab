@@ -21,7 +21,7 @@ hindsight:
             HINDSIGHT_API_LLM_PROVIDER: openai
             HINDSIGHT_API_LLM_BASE_URL: http://agent-router.agent-router.svc.cluster.local/v1
             HINDSIGHT_API_LLM_API_KEY: unused
-            HINDSIGHT_API_LLM_MODEL: claude-sonnet-5-5
+            HINDSIGHT_API_LLM_MODEL: claude-sonnet
             HINDSIGHT_API_LLM_EXTRA_BODY: '{"reasoning_effort":"none"}'
             HINDSIGHT_API_LLM_STRICT_SCHEMA_REFLECT: "false"
             HINDSIGHT_API_LLM_TRACE_RETENTION_DAYS: "-1"
@@ -34,7 +34,7 @@ hindsight:
             HINDSIGHT_API_EMBEDDINGS_PROVIDER: openai
             HINDSIGHT_API_EMBEDDINGS_OPENAI_BASE_URL: http://agent-router.agent-router.svc.cluster.local/v1
             HINDSIGHT_API_EMBEDDINGS_OPENAI_API_KEY: unused
-            HINDSIGHT_API_EMBEDDINGS_OPENAI_MODEL: qwen/qwen3-embedding-8b
+            HINDSIGHT_API_EMBEDDINGS_OPENAI_MODEL: qwen-embedding
             HINDSIGHT_API_EMBEDDINGS_OPENAI_DIMENSIONS: "1024"
             HINDSIGHT_API_EMBEDDINGS_OPENAI_BATCH_SIZE: "32"
             HINDSIGHT_API_EMBEDDINGS_QUERY_PREFIX: "Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery:"
@@ -42,7 +42,7 @@ hindsight:
             HINDSIGHT_API_RERANKER_PROVIDER: cohere
             HINDSIGHT_API_RERANKER_COHERE_BASE_URL: http://llm-rerank.agent-router.svc.cluster.local:8080/v1/rerank
             HINDSIGHT_API_RERANKER_COHERE_API_KEY: unused
-            HINDSIGHT_API_RERANKER_COHERE_MODEL: claude-sonnet-5-5
+            HINDSIGHT_API_RERANKER_COHERE_MODEL: claude-sonnet
             HINDSIGHT_API_RERANKER_COHERE_TIMEOUT: "20"
             HINDSIGHT_API_RERANKER_MAX_CANDIDATES: "60"
             HINDSIGHT_API_RERANKER_1_PROVIDER: rrf

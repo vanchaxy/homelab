@@ -10,6 +10,22 @@ spec:
       valueRef:
         name: gemini-api-key
 ---
+{{- range $alias, $upstream := .Values.geminiNativeModels }}
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: HTTPRouteFilter
+metadata:
+  name: gemini-native-{{ $alias }}
+spec:
+  urlRewrite:
+    hostname:
+      type: Backend
+    path:
+      type: ReplaceRegexMatch
+      replaceRegexMatch:
+        pattern: {{ printf "^/v1beta/models/%s:" $alias | quote }}
+        substitution: {{ printf "/v1beta/models/%s:" $upstream | quote }}
+---
+{{- end }}
 apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
 metadata:
@@ -18,22 +34,26 @@ spec:
   parentRefs:
     - name: agent-router
   rules:
+    {{- range $alias, $upstream := .Values.geminiNativeModels }}
     - matches:
         - path:
-            type: PathPrefix
-            value: /v1beta/models/
+            type: RegularExpression
+            value: {{ printf "^/v1beta/models/%s:[A-Za-z]+$" $alias | quote }}
       filters:
         - type: ExtensionRef
           extensionRef:
             group: gateway.envoyproxy.io
             kind: HTTPRouteFilter
             name: gemini-api-key
-        - type: URLRewrite
-          urlRewrite:
-            hostname: generativelanguage.googleapis.com
+        - type: ExtensionRef
+          extensionRef:
+            group: gateway.envoyproxy.io
+            kind: HTTPRouteFilter
+            name: gemini-native-{{ $alias }}
       backendRefs:
         - group: gateway.envoyproxy.io
           kind: Backend
           name: gemini
       timeouts:
-        request: {{ .Values.requestTimeout }}
+        request: {{ $.Values.requestTimeout }}
+    {{- end }}

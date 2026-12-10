@@ -15,7 +15,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.request import Request, urlopen
 
 ROUTER = os.environ.get("ROUTER_URL", "http://agent-router.agent-router.svc.cluster.local/v1")
-DEFAULT_MODEL = os.environ.get("RERANK_MODEL", "claude-sonnet-5-5")
+DEFAULT_MODEL = os.environ.get("RERANK_MODEL", "claude-sonnet")
 BATCH = int(os.environ.get("RERANK_BATCH", "50"))
 DOC_CHARS = int(os.environ.get("RERANK_DOC_CHARS", "600"))
 TIMEOUT = float(os.environ.get("RERANK_TIMEOUT", "20"))
