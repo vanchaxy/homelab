@@ -1,0 +1,39 @@
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: HTTPRouteFilter
+metadata:
+  name: deepseek-api-key
+spec:
+  credentialInjection:
+    header: Authorization
+    overwrite: true
+    credential:
+      valueRef:
+        name: deepseek-api-key
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: deepseek-tools
+spec:
+  parentRefs:
+    - name: agent-router
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /v1/tools/
+      filters:
+        - type: ExtensionRef
+          extensionRef:
+            group: gateway.envoyproxy.io
+            kind: HTTPRouteFilter
+            name: deepseek-api-key
+        - type: URLRewrite
+          urlRewrite:
+            hostname: api.deepseek.com
+      backendRefs:
+        - group: gateway.envoyproxy.io
+          kind: Backend
+          name: deepseek
+      timeouts:
+        request: 120s

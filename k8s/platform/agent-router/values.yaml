@@ -44,6 +44,7 @@ helpers:
       template:
         data:
           apiKey: '{{ .DEEPSEEK_API_KEY.Value }}'
+          credential: 'Bearer {{ .DEEPSEEK_API_KEY.Value }}'
     - name: chutes-api-key
       infisical:
         path: /agent-router
