@@ -7,10 +7,14 @@ hermes-karyna:
       containers:
         main:
           image: &hermesImage
-            repository: ghcr.io/vanchaxy/hermes-karyna
-            tag: sha-c320fe6
+            repository: docker.io/nousresearch/hermes-agent
+            tag: v0.22.5@sha256:9c5561579f3ffdf333401797094ac3a743738d6c25d40f4331c7bf77b694238d
+          args:
+            - gateway
+            - run
           env:
             TZ: Europe/Prague
+            WARDROBE_HOME: /opt/data/wardrobe
             HINDSIGHT_MODE: local_external
             HINDSIGHT_API_URL: http://hindsight.hindsight.svc.cluster.local:8888
             HINDSIGHT_BANK_ID: karyna
@@ -49,8 +53,8 @@ hermes-karyna:
         browser:
           image: *hermesImage
           command:
-            - /opt/hermes/.venv/bin/python
-            - /opt/hermes/browser/browse.py
+            - /opt/assistant/python/bin/python3
+            - /opt/assistant/browser/browse.py
           env:
             TZ: Europe/Prague
             WARDROBE_HOME: /opt/data/wardrobe
@@ -281,14 +285,23 @@ hermes-karyna:
         hindsight:
           main:
             - path: /home/hindsight/.cache
-    hindsight-config:
+    assistant:
       enabled: true
-      type: configMap
-      name: hermes-karyna-hindsight
+      type: custom
+      volumeSpec:
+        image:
+          reference: ghcr.io/vanchaxy/hermes-karyna/assistant:sha-15a04d1
+          pullPolicy: IfNotPresent
       advancedMounts:
         hermes:
           main:
-            - path: /config/hindsight
+            - path: /opt/assistant
+              readOnly: true
+            - path: /etc/cont-init.d/03-assistant
+              subPath: boot/03-assistant
+              readOnly: true
+          browser:
+            - path: /opt/assistant
               readOnly: true
     cliproxy-auth:
       enabled: true
@@ -340,16 +353,6 @@ hermes-karyna:
             allow-remote: false
             secret-key: ""
           disable-claude-cloak-mode: false
-    hindsight:
-      enabled: true
-      suffix: hindsight
-      data:
-        config.json: |
-          {
-            "memory_mode": "hybrid",
-            "auto_recall": false,
-            "recall_types": "observation,world,experience"
-          }
     searxng:
       enabled: true
       suffix: searxng
