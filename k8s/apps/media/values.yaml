@@ -605,6 +605,7 @@ helpers:
           - "https://sonarr.ivanchenko.io/logout"
           - "https://profilarr.ivanchenko.io/logout"
           - "https://upbrr.ivanchenko.io/logout"
+        pkceEnabled: true
         logo:
           autoGenerate: false
         secret:

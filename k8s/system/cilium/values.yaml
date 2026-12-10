@@ -244,6 +244,7 @@ egressExceptions:
     toFQDNs: [s3.eu-central-003.backblazeb2.com, api.telegram.org]
   enshrouded:
     toFQDNs: [s3.eu-central-003.backblazeb2.com, '*.steamcontent.com', '*.steamserver.net', api.steamcmd.net, api.steampowered.com, media.steampowered.com, client-update.steamstatic.com, clientconfig.akamai.steamstatic.com, steamconnecttest.com, '*.enshrouded.com', enshrouded-analytics.keengames.com, pypi.org, files.pythonhosted.org]
+    toWorldPorts: [{port: '27015', endPort: 27200, protocol: UDP}]
   envoy-gateway:
     toNamespaces: [actualbudget, afterlife-tiktok, agent-router, argocd, backrest, crowdsec, donetick, grafana, hermes-karyna, hindsight, home-infra, immich, kaneo, kube-system, librespeed, longhorn-system, media, paperless-ngx, pocket-id, stalwart, toloka-torznab, versitygw, yamtrack]
     toEntities: [kube-apiserver]
@@ -260,7 +261,7 @@ egressExceptions:
     toFQDNs: [s3.eu-central-003.backblazeb2.com, grafana.com, secure.gravatar.com]
   hermes-karyna:
     toNamespaces: [agent-router, hindsight]
-    toFQDNs: [s3.eu-central-003.backblazeb2.com, api.telegram.org, cloudflare-dns.com, dns.google, api.open-meteo.com, github.com, api.github.com, raw.githubusercontent.com, release-assets.githubusercontent.com, registry.npmjs.org, pypi.org, files.pythonhosted.org]
+    toFQDNs: [s3.eu-central-003.backblazeb2.com, api.telegram.org, cloudflare-dns.com, dns.google, api.open-meteo.com, github.com, api.github.com, raw.githubusercontent.com, release-assets.githubusercontent.com, registry.npmjs.org, pypi.org, files.pythonhosted.org, openrouter.ai, hermes-agent.nousresearch.com, portal.nousresearch.com, nousresearch.github.io]
     toCIDRs: [149.154.166.110/32, 149.154.167.220/32]
   hindsight:
     toNamespaces: [agent-router]
@@ -310,7 +311,7 @@ egressExceptions:
     toEntities: [kube-apiserver]
   stalwart:
     toNamespaces: [envoy-gateway]
-    toFQDNs: [s3.eu-central-003.backblazeb2.com, imap.fastmail.com, smtp.fastmail.com, imap.purelymail.com, smtp.purelymail.com, github.com, release-assets.githubusercontent.com, objects.githubusercontent.com]
+    toFQDNs: [s3.eu-central-003.backblazeb2.com, imap.fastmail.com, smtp.fastmail.com, imap.purelymail.com, smtp.purelymail.com, github.com, release-assets.githubusercontent.com, objects.githubusercontent.com, icons.duckduckgo.com, version.telemetry.bulwarkmail.org, notifications.relay.bulwarkmail.org]
   telemetry:
     toNamespaces: [argocd, cert-manager, crowdsec, hindsight, immich, kaneo, kube-system, longhorn-system, pocket-id, robusta, spegel, toloka-torznab, volsync]
     toEntities: [kube-apiserver, host, remote-node]

@@ -195,6 +195,7 @@ helpers:
   backups:
     - pvcName: photo-library
       resticRepoSuffix: photo-library
+      unlock: "2026-12-10"
       # 300 Gi PVC — Longhorn full Clone failed once in March and never
       # retried. Use Snapshot (thin CoW) instead so the backup PVC is
       # ready instantly and we don't tie up 300 GB of storage per cycle.
