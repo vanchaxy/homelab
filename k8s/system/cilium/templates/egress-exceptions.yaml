@@ -30,4 +30,11 @@ spec:
     - toCIDR:
         {{- toYaml . | nindent 8 }}
     {{- end }}
+    {{- with $exceptions.toWorldPorts }}
+    - toEntities:
+        - world
+      toPorts:
+        - ports:
+            {{- toYaml . | nindent 12 }}
+    {{- end }}
 {{- end }}
