@@ -312,7 +312,7 @@ egressExceptions:
     toNamespaces: [envoy-gateway]
     toFQDNs: [s3.eu-central-003.backblazeb2.com, imap.fastmail.com, smtp.fastmail.com, imap.purelymail.com, smtp.purelymail.com, github.com, release-assets.githubusercontent.com, objects.githubusercontent.com]
   telemetry:
-    toNamespaces: [argocd, cert-manager, crowdsec, hindsight, immich, kaneo, kube-system, longhorn-system, pocket-id, robusta, spegel, toloka-torznab, volsync]
+    toNamespaces: [agent-router, argocd, cert-manager, cliproxy, crowdsec, hindsight, immich, kaneo, kube-system, longhorn-system, pocket-id, robusta, spegel, toloka-torznab, volsync]
     toEntities: [kube-apiserver, host, remote-node]
     toFQDNs: [api.telegram.org, hc-ping.com, raw.githubusercontent.com, download.db-ip.com]
     toCIDRs: [10.10.60.1/32, 10.255.254.1/32]
