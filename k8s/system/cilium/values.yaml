@@ -222,7 +222,7 @@ egressExceptions:
   argocd:
     toNamespaces: [envoy-gateway]
     toEntities: [kube-apiserver]
-    toFQDNs: ['*.github.io', github.com, '*.githubusercontent.com', ghcr.io, '*.docker.io', production.cloudfront.docker.com, charts.bitnami.com, repo.broadcom.com, charts.jetstack.io, charts.longhorn.io, cloudnative-pg.io, dl.cloudsmith.io, helm.cilium.io, piraeus.io, robusta-charts.storage.googleapis.com, helm.vector.dev]
+    toFQDNs: ['*.github.io', github.com, '*.githubusercontent.com', ghcr.io, '*.docker.io', production.cloudfront.docker.com, charts.bitnami.com, repo.broadcom.com, charts.jetstack.io, charts.longhorn.io, cloudnative-pg.io, dl.cloudsmith.io, helm.cilium.io, piraeus.io, helm.vector.dev]
   backrest:
     toEntities: [kube-apiserver]
     toFQDNs: [s3.eu-central-003.backblazeb2.com]
@@ -301,10 +301,6 @@ egressExceptions:
   pocket-id:
     toEntities: [kube-apiserver]
     toFQDNs: [s3.eu-central-003.backblazeb2.com, api.github.com, analytics.pocket-id.org, cdn.jsdelivr.net]
-  robusta:
-    toNamespaces: [telemetry]
-    toEntities: [kube-apiserver]
-    toFQDNs: [api.eu.robusta.dev, sp.eu.robusta.dev, relay.eu.robusta.dev, o4510692373299200.ingest.de.sentry.io, api.robusta.dev, api.github.com, raw.githubusercontent.com]
   satisfactory:
     toFQDNs: [s3.eu-central-003.backblazeb2.com, api.steampowered.com, '*.steamserver.net', '*.steamcontent.com', client-update.steamstatic.com, clientconfig.akamai.steamstatic.com, api.ipify.org, o4510000618995712.ingest.de.sentry.io]
   spegel:
@@ -313,7 +309,7 @@ egressExceptions:
     toNamespaces: [envoy-gateway]
     toFQDNs: [s3.eu-central-003.backblazeb2.com, imap.fastmail.com, smtp.fastmail.com, imap.purelymail.com, smtp.purelymail.com, github.com, release-assets.githubusercontent.com, objects.githubusercontent.com, icons.duckduckgo.com, version.telemetry.bulwarkmail.org, notifications.relay.bulwarkmail.org]
   telemetry:
-    toNamespaces: [agent-router, argocd, cert-manager, cliproxy, crowdsec, hindsight, immich, kaneo, kube-system, longhorn-system, pocket-id, robusta, spegel, toloka-torznab, volsync]
+    toNamespaces: [agent-router, argocd, cert-manager, cliproxy, crowdsec, hindsight, immich, kaneo, kube-system, longhorn-system, pocket-id, spegel, toloka-torznab, volsync]
     toEntities: [kube-apiserver, host, remote-node]
     toFQDNs: [api.telegram.org, hc-ping.com, raw.githubusercontent.com, download.db-ip.com]
     toCIDRs: [10.10.60.1/32, 10.255.254.1/32]
@@ -373,7 +369,6 @@ sameNamespaceEgress:
   - paperless-ngx
   - pasport
   - pocket-id
-  - robusta
   - satisfactory
   - spegel
   - stalwart
