@@ -50,6 +50,12 @@ helpers:
       template:
         data:
           apiKey: '{{ .CHUTES_API_KEY.Value }}'
+    - name: confidential-ai-api-key
+      infisical:
+        path: /agent-router
+      template:
+        data:
+          apiKey: '{{ .CONFIDENTIAL_AI_API_KEY.Value }}'
     - name: agent-router-mcp-seed
       infisical:
         path: /agent-router
@@ -118,5 +124,14 @@ backends:
         upstream: deepseek-ai/DeepSeek-V4-Flash-0731-TEE
       - name: glm-5.1@chutes
         upstream: zai-org/GLM-5.1-TEE
+  confidential:
+    hostname: api.confidential.ai
+    port: 443
+    tls: true
+    prefix: /v1
+    apiKeySecret: confidential-ai-api-key
+    models:
+      - name: deepseek-v4.1-flash@confidential
+        upstream: deepseek-ai/DeepSeek-V4.1-Flash-1017
 
 requestTimeout: 600s
