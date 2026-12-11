@@ -2,7 +2,7 @@ locals {
   # renovate: datasource=github-releases depName=cilium/cilium
   cilium_version = "v1.20.5"
   # renovate: datasource=docker depName=alpine/helm
-  helm_version = "4.3.2"
+  helm_version = "4.3.3"
 }
 
 data "talos_machine_configuration" "this" {
