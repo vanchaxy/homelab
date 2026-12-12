@@ -243,12 +243,14 @@ egressExceptions:
     toNamespaces: [envoy-gateway]
     toFQDNs: [s3.eu-central-003.backblazeb2.com, api.telegram.org]
   enshrouded:
-    toFQDNs: [s3.eu-central-003.backblazeb2.com, '*.steamcontent.com', '*.steamserver.net', api.steamcmd.net, api.steampowered.com, media.steampowered.com, client-update.steamstatic.com, clientconfig.akamai.steamstatic.com, steamconnecttest.com, '*.enshrouded.com', enshrouded-analytics.keengames.com, pypi.org, files.pythonhosted.org]
+    toFQDNs: [s3.eu-central-003.backblazeb2.com, '*.steamcontent.com', '*.steamserver.net', '*.discovery.steamserver.net', client-download.steampowered.com, api.steamcmd.net, api.steampowered.com, media.steampowered.com, client-update.steamstatic.com, clientconfig.akamai.steamstatic.com, steamconnecttest.com, '*.enshrouded.com', enshrouded-analytics.keengames.com, pypi.org, files.pythonhosted.org]
     toWorldPorts: [{port: '27015', endPort: 27200, protocol: UDP}]
   envoy-gateway:
-    toNamespaces: [actualbudget, afterlife-tiktok, agent-router, argocd, backrest, crowdsec, donetick, grafana, hermes-karyna, hindsight, home-infra, immich, kaneo, kube-system, librespeed, longhorn-system, media, paperless-ngx, pocket-id, stalwart, toloka-torznab, versitygw, yamtrack]
+    toNamespaces: [actualbudget, afterlife-tiktok, agent-router, argocd, backrest, crowdsec, donetick, europa-park-map, grafana, hermes-karyna, hindsight, home-infra, immich, kaneo, kube-system, librespeed, longhorn-system, media, opengym, paperless-ngx, pocket-id, stalwart, toloka-torznab, versitygw, yamtrack]
     toEntities: [kube-apiserver]
     toCIDRs: [10.10.60.1/32]
+  europa-park-map:
+    toFQDNs: [www.europapark.de]
   external-dns:
     toEntities: [kube-apiserver]
     toFQDNs: [api.cloudflare.com]
@@ -261,7 +263,7 @@ egressExceptions:
     toFQDNs: [s3.eu-central-003.backblazeb2.com, grafana.com, secure.gravatar.com]
   hermes-karyna:
     toNamespaces: [agent-router, hindsight]
-    toFQDNs: [s3.eu-central-003.backblazeb2.com, api.telegram.org, cloudflare-dns.com, dns.google, api.open-meteo.com, github.com, api.github.com, raw.githubusercontent.com, release-assets.githubusercontent.com, registry.npmjs.org, pypi.org, files.pythonhosted.org, openrouter.ai, hermes-agent.nousresearch.com, portal.nousresearch.com, nousresearch.github.io]
+    toFQDNs: [s3.eu-central-003.backblazeb2.com, api.telegram.org, cloudflare-dns.com, dns.google, api.open-meteo.com, geocoding-api.open-meteo.com, models.dev, mcp.exa.ai, github.com, api.github.com, raw.githubusercontent.com, release-assets.githubusercontent.com, registry.npmjs.org, pypi.org, files.pythonhosted.org, openrouter.ai, hermes-agent.nousresearch.com, portal.nousresearch.com, nousresearch.github.io]
     toCIDRs: [149.154.166.110/32, 149.154.167.220/32]
   hindsight:
     toNamespaces: [agent-router]
@@ -289,9 +291,11 @@ egressExceptions:
     toFQDNs: [s3.eu-central-003.backblazeb2.com, longhorn-upgrade-responder.rancher.io]
   media:
     toNamespaces: [envoy-gateway]
-    toFQDNs: [s3.eu-central-003.backblazeb2.com, api.autobrr.com, api.radarr.video, api.themoviedb.org, image.tmdb.org, indexers.prowlarr.com, raw.githubusercontent.com, github.com, api.trakt.tv, prowlarr.servarr.com, radarr.servarr.com, services.sonarr.tv, skyhook.sonarr.tv, api4.thetvdb.com, artworks.thetvdb.com, thexem.info, sentry.servarr.com, sentry.sonarr.tv, utp.to, registry.npmjs.org, www.omdbapi.com, repo.jellyfin.org, '*.mirror.jellyfin.org', repo.jellio.stream, intro-skipper.org, www.iamparadox.dev, cdn.jsdelivr.net, lscr.io, ghcr.io, pkg-containers.githubusercontent.com, archive.ubuntu.com, security.ubuntu.com, keyserver.ubuntu.com, ppa.launchpad.net, repo.radeon.com]
-    toCIDRs: [89.222.96.30/32]
+    toFQDNs: [s3.eu-central-003.backblazeb2.com, api.autobrr.com, api.radarr.video, api.themoviedb.org, image.tmdb.org, indexers.prowlarr.com, raw.githubusercontent.com, github.com, api.trakt.tv, prowlarr.servarr.com, radarr.servarr.com, services.sonarr.tv, skyhook.sonarr.tv, api4.thetvdb.com, artworks.thetvdb.com, thexem.info, sentry.servarr.com, sentry.sonarr.tv, utp.to, registry.npmjs.org, www.omdbapi.com, repo.jellyfin.org, '*.mirror.jellyfin.org', repo.jellio.stream, intro-skipper.org, www.iamparadox.dev, cdn.jsdelivr.net, lscr.io, ghcr.io, pkg-containers.githubusercontent.com, archive.ubuntu.com, security.ubuntu.com, keyserver.ubuntu.com, ppa.launchpad.net, repo.radeon.com, api.github.com, gravatar.com, 79frdp12pn-dsn.algolia.net, m.media-amazon.com, mazepa.to, nyaa.si, www.torrentleech.org, desync.com, exodus.desync.com, eu.org, www.eu.org, torrent.eu.org, tracker.torrent.eu.org, nyaa.tracker.wf, stealth.si, www.stealth.si, open.stealth.si]
+    toCIDRs: [89.222.96.30/32, 146.70.226.194/32, 255.255.255.255/32]
   necesse:
+    toFQDNs: [s3.eu-central-003.backblazeb2.com]
+  opengym:
     toFQDNs: [s3.eu-central-003.backblazeb2.com]
   palworld:
     toFQDNs: [s3.eu-central-003.backblazeb2.com, telemetry.palworldgame.com, api.epicgames.dev, o1291919.ingest.us.sentry.io]
@@ -346,6 +350,7 @@ sameNamespaceEgress:
   - donetick
   - enshrouded
   - envoy-gateway
+  - europa-park-map
   - external-dns
   - factorio
   - frp-operator
@@ -365,6 +370,7 @@ sameNamespaceEgress:
   - longhorn-system
   - media
   - necesse
+  - opengym
   - palworld
   - paperless-ngx
   - pasport
