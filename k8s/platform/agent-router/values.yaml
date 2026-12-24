@@ -79,7 +79,7 @@ backends:
     apiKeySecret: redpill-api-key
     models:
       qwen-embedding: qwen/qwen3-embedding-8b
-      deepseek-flash@redpill: deepseek/deepseek-v4.1-flash-1017
+      deepseek-flash@redpill: deepseek/deepseek-v4.1-flash-1214
       glm@redpill: z-ai/glm-5.3
       qwen@redpill: qwen/qwen4-35b-a3b
       gemma@redpill: google/gemma-4-31b-it
@@ -87,8 +87,8 @@ backends:
     hostname: cliproxy.cliproxy.svc.cluster.local
     port: 8317
     models:
-      claude-opus: claude-opus-5-5
-      claude-sonnet: claude-sonnet-5-5
+      claude-opus: claude-opus-5-6
+      claude-sonnet: claude-sonnet-5-6
       claude-haiku: claude-haiku-5-5
   gemini:
     hostname: generativelanguage.googleapis.com
@@ -115,8 +115,8 @@ backends:
     apiKeySecret: chutes-api-key
     models:
       qwen@chutes: Qwen/Qwen4-35B-A3B-TEE
-      deepseek-flash@chutes: deepseek-ai/DeepSeek-V4-Flash-0731-TEE
-      glm@chutes: zai-org/GLM-5.1-TEE
+      deepseek-flash@chutes: deepseek-ai/DeepSeek-V4.1-Flash-1214-TEE
+      glm@chutes: zai-org/GLM-5.2-TEE
   confidential:
     hostname: api.confidential.ai
     port: 443
@@ -126,7 +126,7 @@ backends:
     removeHeaders:
       - x-forwarded-for
     models:
-      deepseek-flash@confidential: deepseek-ai/DeepSeek-V4.1-Flash-1017
+      deepseek-flash@confidential: deepseek-ai/DeepSeek-V4.1-Flash-1214
 
 geminiNativeModels:
   nano-banana: gemini-nano-banana-3
