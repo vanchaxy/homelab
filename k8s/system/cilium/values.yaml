@@ -214,7 +214,7 @@ egressExceptions:
     toNamespaces: [envoy-gateway, pocket-id]
     toFQDNs: [s3.eu-central-003.backblazeb2.com, api.monobank.ua, bankaccountdata.gocardless.com, query2.finance.yahoo.com]
   agent-router:
-    toNamespaces: [envoy-gateway, cliproxy]
+    toNamespaces: [envoy-gateway, cliproxy, kaneo]
     toEntities: [kube-apiserver]
     toFQDNs: [tee.redpill.ai, generativelanguage.googleapis.com, api.deepseek.com, llm.chutes.ai, api.confidential.ai]
   amdgpu:
