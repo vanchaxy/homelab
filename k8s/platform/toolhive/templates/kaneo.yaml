@@ -1,0 +1,43 @@
+apiVersion: toolhive.stacklok.dev/v1beta1
+kind: MCPServer
+metadata:
+  name: kaneo
+  annotations:
+    argocd.argoproj.io/sync-options: SkipDryRunOnMissingResource=true
+spec:
+  groupRef:
+    name: homelab
+  image: docker.io/library/node:24-alpine@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f
+  transport: stdio
+  proxyMode: streamable-http
+  proxyPort: 8080
+  args:
+    - npx
+    - -y
+    - '@kaneo/mcp@0.1.14'
+    - serve
+  env:
+    - name: HOME
+      value: /tmp
+    - name: KANEO_API_URL
+      value: http://kaneo-api.kaneo.svc.cluster.local:1337
+  secrets:
+    - name: kaneo-api-key
+      key: apiKey
+      targetEnvName: KANEO_API_KEY
+  podTemplateSpec:
+    spec:
+      volumes:
+        - name: tmp
+          emptyDir: {}
+      containers:
+        - name: mcp
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+          resources:
+            requests:
+              cpu: 10m
+              memory: 128Mi
+            limits:
+              memory: 256Mi

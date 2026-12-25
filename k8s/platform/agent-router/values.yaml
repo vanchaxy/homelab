@@ -57,12 +57,6 @@ helpers:
       template:
         data:
           apiKey: '{{ .CONFIDENTIAL_AI_API_KEY.Value }}'
-    - name: kaneo-api-key
-      infisical:
-        path: /agent-router
-      template:
-        data:
-          apiKey: '{{ .KANEO_API_KEY.Value }}'
     - name: agent-router-mcp-seed
       infisical:
         path: /agent-router
@@ -133,13 +127,6 @@ backends:
       - x-forwarded-for
     models:
       deepseek-flash@confidential: deepseek-ai/DeepSeek-V4.1-Flash-1214
-
-mcpServers:
-  kaneo:
-    hostname: kaneo-api.kaneo.svc.cluster.local
-    port: 1337
-    path: /api/mcp
-    apiKeySecret: kaneo-api-key
 
 geminiNativeModels:
   nano-banana: gemini-nano-banana-3

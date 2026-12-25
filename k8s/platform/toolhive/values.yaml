@@ -1,0 +1,28 @@
+hostname: mcp.ivanchenko.io
+
+helpers:
+  oidcClients:
+    - name: toolhive
+      spec:
+        clientID: toolhive
+        callbackUrls:
+          - https://mcp.ivanchenko.io/oauth/callback
+        allowedUserGroups:
+          - name: admins
+            namespace: pocket-id
+        secret:
+          name: toolhive-oidc
+  infisicalSecrets:
+    - name: toolhive-auth-server
+      infisical:
+        path: /toolhive
+      template:
+        data:
+          signing-key: '{{ .TOOLHIVE_SIGNING_KEY.Value }}'
+          hmac-key: '{{ .TOOLHIVE_HMAC_KEY.Value }}'
+    - name: kaneo-api-key
+      infisical:
+        path: /toolhive
+      template:
+        data:
+          apiKey: '{{ .KANEO_API_KEY.Value }}'

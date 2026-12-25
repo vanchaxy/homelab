@@ -1,0 +1,13 @@
+apiVersion: v2
+name: toolhive
+version: 0.0.0
+dependencies:
+  - name: toolhive-operator-crds
+    version: 0.82.0
+    repository: oci://ghcr.io/stacklok/toolhive
+  - name: toolhive-operator
+    version: 0.82.0
+    repository: oci://ghcr.io/stacklok/toolhive
+  - name: helpers
+    version: 0.1.0
+    repository: file://../../../k8s/_helpers

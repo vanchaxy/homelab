@@ -214,7 +214,7 @@ egressExceptions:
     toNamespaces: [envoy-gateway, pocket-id]
     toFQDNs: [s3.eu-central-003.backblazeb2.com, api.monobank.ua, bankaccountdata.gocardless.com, query2.finance.yahoo.com]
   agent-router:
-    toNamespaces: [envoy-gateway, cliproxy, kaneo]
+    toNamespaces: [envoy-gateway, cliproxy]
     toEntities: [kube-apiserver]
     toFQDNs: [tee.redpill.ai, generativelanguage.googleapis.com, api.deepseek.com, llm.chutes.ai, api.confidential.ai]
   amdgpu:
@@ -246,7 +246,7 @@ egressExceptions:
     toFQDNs: [s3.eu-central-003.backblazeb2.com, '*.steamcontent.com', '*.steamserver.net', '*.discovery.steamserver.net', client-download.steampowered.com, api.steamcmd.net, api.steampowered.com, media.steampowered.com, client-update.steamstatic.com, clientconfig.akamai.steamstatic.com, steamconnecttest.com, '*.enshrouded.com', enshrouded-analytics.keengames.com, pypi.org, files.pythonhosted.org]
     toWorldPorts: [{port: '27015', endPort: 27200, protocol: UDP}]
   envoy-gateway:
-    toNamespaces: [actualbudget, afterlife-tiktok, agent-router, argocd, backrest, crowdsec, donetick, europa-park-map, grafana, hermes-karyna, hindsight, home-infra, immich, kaneo, kube-system, librespeed, longhorn-system, media, opengym, paperless-ngx, pocket-id, stalwart, toloka-torznab, versitygw, yamtrack]
+    toNamespaces: [actualbudget, afterlife-tiktok, agent-router, argocd, backrest, crowdsec, donetick, europa-park-map, grafana, hermes-karyna, hindsight, home-infra, immich, kaneo, kube-system, librespeed, longhorn-system, media, opengym, paperless-ngx, pocket-id, stalwart, toloka-torznab, toolhive, versitygw, yamtrack]
     toEntities: [kube-apiserver]
     toCIDRs: [10.10.60.1/32]
   europa-park-map:
@@ -321,6 +321,10 @@ egressExceptions:
     toNamespaces: [media]
     toEntities: [kube-apiserver]
     toFQDNs: [s3.eu-central-003.backblazeb2.com, radarrapi.servarr.com, toloka.to, utp.to, skyhook.sonarr.tv, services.sonarr.tv, datasets.imdbws.com, api.openai.com]
+  toolhive:
+    toNamespaces: [envoy-gateway, kaneo]
+    toEntities: [kube-apiserver]
+    toFQDNs: [registry.npmjs.org]
   unraid:
     toNamespaces: [telemetry]
     toFQDNs: [raw.githubusercontent.com, releases.unraid.net, version.pm2.io]
@@ -381,6 +385,7 @@ sameNamespaceEgress:
   - tailscale
   - telemetry
   - toloka-torznab
+  - toolhive
   - unraid
   - versitygw
   - volsync
