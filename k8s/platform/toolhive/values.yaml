@@ -18,10 +18,7 @@ helpers:
         path: /toolhive
       template:
         data:
-          signing-key: |
-            -----BEGIN PRIVATE KEY-----
-            {{ .TOOLHIVE_SIGNING_KEY.Value }}
-            -----END PRIVATE KEY-----
+          signing-key: '{{ .TOOLHIVE_SIGNING_KEY.Value }}'
           hmac-key: '{{ .TOOLHIVE_HMAC_KEY.Value }}'
     - name: kaneo-api-key
       infisical:
