@@ -1,0 +1,77 @@
+apiVersion: toolhive.stacklok.dev/v1beta1
+kind: MCPGroup
+metadata:
+  name: homelab
+  annotations:
+    argocd.argoproj.io/sync-options: SkipDryRunOnMissingResource=true
+---
+apiVersion: toolhive.stacklok.dev/v1beta1
+kind: MCPOIDCConfig
+metadata:
+  name: homelab
+  annotations:
+    argocd.argoproj.io/sync-options: SkipDryRunOnMissingResource=true
+spec:
+  type: inline
+  inline:
+    issuer: https://{{ .Values.hostname }}
+---
+apiVersion: toolhive.stacklok.dev/v1beta1
+kind: VirtualMCPServer
+metadata:
+  name: homelab
+  annotations:
+    argocd.argoproj.io/sync-options: SkipDryRunOnMissingResource=true
+spec:
+  groupRef:
+    name: homelab
+  config:
+    aggregation:
+      conflictResolution: prefix
+      conflictResolutionConfig:
+        prefixFormat: '{workload}_'
+  authServerConfig:
+    issuer: https://{{ .Values.hostname }}
+    signingKeySecretRefs:
+      - name: toolhive-auth-server
+        key: signing-key
+    hmacSecretRefs:
+      - name: toolhive-auth-server
+        key: hmac-key
+    upstreamProviders:
+      - name: pocket-id
+        type: oidc
+        oidcConfig:
+          issuerUrl: https://id.ivanchenko.io
+          clientId: toolhive
+          clientSecretRef:
+            name: toolhive-oidc
+            key: client_secret
+          redirectUri: https://{{ .Values.hostname }}/oauth/callback
+          scopes:
+            - openid
+            - profile
+            - email
+            - groups
+  incomingAuth:
+    type: oidc
+    oidcConfigRef:
+      name: homelab
+      audience: https://{{ .Values.hostname }}/mcp
+      resourceUrl: https://{{ .Values.hostname }}/mcp
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: vmcp
+spec:
+  hostnames:
+    - {{ .Values.hostname }}
+  parentRefs:
+    - name: internal-gw
+      namespace: envoy-gateway
+      sectionName: https
+  rules:
+    - backendRefs:
+        - name: vmcp-homelab
+          port: 4483
