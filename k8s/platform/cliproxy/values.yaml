@@ -5,7 +5,7 @@ cliproxy:
         config:
           image:
             repository: docker.io/library/python
-            tag: 3.14-alpine@sha256:612257d84643cd0004760235eac1b33ca0b4b7d45910a9644033020e9a316487
+            tag: 3.14-alpine@sha256:9d944bbbe74e157fd2489f44c5217fdf29c5edde90a11f1a99626570ae0ce193
           command: [python3, -c]
           args:
             - |
@@ -34,7 +34,7 @@ cliproxy:
         exporter:
           image:
             repository: docker.io/library/python
-            tag: 3.14-alpine@sha256:612257d84643cd0004760235eac1b33ca0b4b7d45910a9644033020e9a316487
+            tag: 3.14-alpine@sha256:9d944bbbe74e157fd2489f44c5217fdf29c5edde90a11f1a99626570ae0ce193
           command: [python3, /exporter/cliproxy-exporter.py]
           env:
             PYTHONUNBUFFERED: "1"
