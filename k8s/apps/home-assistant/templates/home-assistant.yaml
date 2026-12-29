@@ -5,8 +5,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: SkipDryRunOnMissingResource=true
 spec:
-  # renovate: datasource=docker depName=ghcr.io/home-assistant/home-assistant
-  version: "2026.12.4"
+  version: {{ .Values.homeAssistantVersion | quote }}
   timezone: Europe/Berlin
   storage:
     size: 10Gi
@@ -18,6 +17,29 @@ spec:
       memory: 1Gi
     limits:
       memory: 1Gi
+  initContainers:
+    - name: install-oidc-auth
+      image: ghcr.io/home-assistant/home-assistant:{{ .Values.homeAssistantVersion }}
+      env:
+        - name: VERSION
+          value: {{ .Values.oidcAuthVersion | quote }}
+      command:
+        - sh
+        - -euc
+        - |
+          target=/config/custom_components/auth_oidc
+          staging=/config/.auth_oidc
+          grep -qF "\"version\": \"${VERSION#v}\"" "$target/manifest.json" 2>/dev/null && exit 0
+          rm -rf "$staging"
+          mkdir -p "$staging" /config/custom_components
+          curl -fsSL --retry 5 --retry-all-errors -o /tmp/auth_oidc.zip \
+            "https://github.com/christiaangoossens/hass-oidc-auth/releases/download/$VERSION/hass-oidc-auth.zip"
+          unzip -q /tmp/auth_oidc.zip -d "$staging"
+          rm -rf "$target"
+          mv "$staging" "$target"
+      volumeMounts:
+        - name: config
+          mountPath: /config
   gateway:
     enabled: true
     host: ha.ivanchenko.io
@@ -49,6 +71,14 @@ spec:
       internal_url: https://ha.ivanchenko.io
 
     default_config:
+
+    auth_oidc:
+      client_id: home-assistant
+      discovery_url: https://id.ivanchenko.io/.well-known/openid-configuration
+      display_name: Pocket ID
+      roles:
+        admin: admins
+        user: family
 
     http:
       use_x_forwarded_for: true
