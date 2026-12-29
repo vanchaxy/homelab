@@ -1,0 +1,56 @@
+apiVersion: ha.homeassistant.io/v1
+kind: HomeAssistant
+metadata:
+  name: home-assistant
+  annotations:
+    argocd.argoproj.io/sync-options: SkipDryRunOnMissingResource=true
+spec:
+  # renovate: datasource=docker depName=ghcr.io/home-assistant/home-assistant
+  version: "2026.12.4"
+  timezone: Europe/Berlin
+  storage:
+    size: 10Gi
+    storageClassName: longhorn-ssd
+    retainPVC: true
+  resources:
+    requests:
+      cpu: 50m
+      memory: 1Gi
+    limits:
+      memory: 1Gi
+  gateway:
+    enabled: true
+    host: ha.ivanchenko.io
+    parentRef:
+      name: internal-gw
+      namespace: envoy-gateway
+      sectionName: https
+  bootstrap:
+    enabled: true
+    credentials:
+      secretRef:
+        name: home-assistant-secret
+    operatorAccount:
+      mode: dedicated
+      tokenSecretName: home-assistant-operator-token
+---
+apiVersion: ha.homeassistant.io/v1
+kind: HomeAssistantConfiguration
+metadata:
+  name: home-assistant
+  annotations:
+    argocd.argoproj.io/sync-options: SkipDryRunOnMissingResource=true
+spec:
+  homeAssistantRef:
+    name: home-assistant
+  configuration: |
+    homeassistant:
+      external_url: https://ha.ivanchenko.io
+      internal_url: https://ha.ivanchenko.io
+
+    default_config:
+
+    http:
+      use_x_forwarded_for: true
+      trusted_proxies:
+        - 10.244.0.0/16

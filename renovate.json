@@ -61,6 +61,7 @@
       "description": "Do not pin digests for dependencies tracked through version-only custom fields",
       "matchPackageNames": [
         "alpine/helm",
+        "ghcr.io/home-assistant/home-assistant",
         "grafana/grafana"
       ],
       "pinDigests": false
