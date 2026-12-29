@@ -137,5 +137,5 @@ requestTimeout: 600s
 llmRerank:
   image:
     repository: docker.io/library/python
-    tag: 3.14-alpine@sha256:612257d84643cd0004760235eac1b33ca0b4b7d45910a9644033020e9a316487
+    tag: 3.15-alpine@sha256:13776e2caf0d34b5e76aedb7cec8682d4912b694e2cfda15ec7391124c1d211b
   model: claude-sonnet
