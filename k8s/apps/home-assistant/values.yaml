@@ -1,0 +1,9 @@
+helpers:
+  infisicalSecrets:
+    - name: home-assistant-secret
+      type: kubernetes.io/basic-auth
+      infisical:
+        path: "/home-assistant"
+  backups:
+    - pvcName: home-assistant-data
+      resticRepoSuffix: home-assistant/data

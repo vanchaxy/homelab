@@ -1,0 +1,6 @@
+homeassistant-operator:
+  watchNamespaces:
+    - home-assistant
+    - homeassistant-operator
+  webhook:
+    enabled: false
