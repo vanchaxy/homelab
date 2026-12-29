@@ -83,6 +83,7 @@ backends:
       glm@redpill: z-ai/glm-5.3
       qwen@redpill: qwen/qwen4-35b-a3b
       gemma@redpill: google/gemma-4-31b-it
+      whisper@redpill: openai/whisper-large-v3
   cliproxy:
     hostname: cliproxy.cliproxy.svc.cluster.local
     port: 8317

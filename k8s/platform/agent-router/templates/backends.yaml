@@ -61,27 +61,35 @@ spec:
 ---
 {{- end }}
 {{- end }}
+{{- /* A route takes 15 models at most, so there can be more than one */}}
+{{- $models := list }}
+{{- range $name, $b := .Values.backends }}
+{{- range $alias, $upstream := $b.models }}
+{{- $models = append $models (dict "backend" $name "alias" $alias "upstream" $upstream) }}
+{{- end }}
+{{- end }}
+{{- range $n, $some := chunk 15 $models }}
 apiVersion: aigateway.envoyproxy.io/v1beta1
 kind: AIGatewayRoute
 metadata:
-  name: agent-router
+  name: agent-router{{ if $n }}-{{ add1 $n }}{{ end }}
 spec:
   parentRefs:
     - name: agent-router
       kind: Gateway
       group: gateway.networking.k8s.io
   rules:
-    {{- range $name, $b := .Values.backends }}
-    {{- range $alias, $upstream := $b.models }}
+    {{- range $some }}
     - matches:
         - headers:
             - type: Exact
               name: x-ai-eg-model
-              value: {{ $alias | quote }}
+              value: {{ .alias | quote }}
       backendRefs:
-        - name: {{ $name }}
-          modelNameOverride: {{ $upstream | quote }}
+        - name: {{ .backend }}
+          modelNameOverride: {{ .upstream | quote }}
       timeouts:
         request: {{ $.Values.requestTimeout }}
     {{- end }}
-    {{- end }}
+---
+{{- end }}
