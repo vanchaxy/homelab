@@ -49,6 +49,7 @@ tandoor:
                   key: password
             ENABLE_SIGNUP: 1
             SOCIALACCOUNT_ONLY: 1
+            ACCOUNT_EMAIL_VERIFICATION: none
             SOCIAL_PROVIDERS: allauth.socialaccount.providers.openid_connect
             OIDC_CLIENT_ID:
               valueFrom:
