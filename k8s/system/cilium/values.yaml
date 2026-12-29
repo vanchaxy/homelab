@@ -232,7 +232,7 @@ egressExceptions:
   cliproxy:
     toFQDNs: [s3.eu-central-003.backblazeb2.com, api.anthropic.com, platform.claude.com, api.github.com, github.com, raw.githubusercontent.com, release-assets.githubusercontent.com, registry.npmjs.org, antigravity-hub-auto-updater-974169037036.us-central1.run.app]
   cloudnative-pg:
-    toNamespaces: [hindsight, immich, kaneo, toloka-torznab]
+    toNamespaces: [hindsight, immich, kaneo, tandoor, toloka-torznab]
     toEntities: [kube-apiserver]
   core-keeper:
     toFQDNs: [s3.eu-central-003.backblazeb2.com]
@@ -246,7 +246,7 @@ egressExceptions:
     toFQDNs: [s3.eu-central-003.backblazeb2.com, '*.steamcontent.com', '*.steamserver.net', '*.discovery.steamserver.net', client-download.steampowered.com, api.steamcmd.net, api.steampowered.com, media.steampowered.com, client-update.steamstatic.com, clientconfig.akamai.steamstatic.com, steamconnecttest.com, '*.enshrouded.com', enshrouded-analytics.keengames.com, pypi.org, files.pythonhosted.org]
     toWorldPorts: [{port: '27015', endPort: 27200, protocol: UDP}]
   envoy-gateway:
-    toNamespaces: [actualbudget, afterlife-tiktok, agent-router, argocd, backrest, crowdsec, donetick, europa-park-map, grafana, hermes-karyna, hindsight, home-infra, immich, kaneo, kube-system, librespeed, longhorn-system, media, opengym, paperless-ngx, pocket-id, stalwart, toloka-torznab, toolhive, versitygw, yamtrack]
+    toNamespaces: [actualbudget, afterlife-tiktok, agent-router, argocd, backrest, crowdsec, donetick, europa-park-map, grafana, hermes-karyna, hindsight, home-assistant, home-infra, immich, kaneo, kept, kube-system, librespeed, longhorn-system, media, opengym, paperless-ngx, pocket-id, stalwart, tandoor, toloka-torznab, toolhive, versitygw, yamtrack]
     toEntities: [kube-apiserver]
     toCIDRs: [10.10.60.1/32]
   europa-park-map:
@@ -269,6 +269,12 @@ egressExceptions:
     toNamespaces: [agent-router]
     toEntities: [kube-apiserver]
     toFQDNs: [s3.eu-central-003.backblazeb2.com]
+  home-assistant:
+    toNamespaces: [envoy-gateway]
+    toFQDNs: [s3.eu-central-003.backblazeb2.com, alerts.home-assistant.io, analytics-api.home-assistant.io, brands.home-assistant.io, api.met.no, aa015h6buqvih86i1.api.met.no, pypi.org, files.pythonhosted.org, wheels.home-assistant.io]
+  homeassistant-operator:
+    toNamespaces: [home-assistant]
+    toEntities: [kube-apiserver]
   icarus:
     toFQDNs: [s3.eu-central-003.backblazeb2.com]
   immich:
@@ -282,6 +288,9 @@ egressExceptions:
     toNamespaces: [envoy-gateway]
     toEntities: [kube-apiserver]
     toFQDNs: [s3.eu-central-003.backblazeb2.com]
+  kept:
+    toNamespaces: [envoy-gateway]
+    toFQDNs: [s3.eu-central-003.backblazeb2.com, api.github.com, www.google.com, fcm.googleapis.com, web.push.apple.com, updates.push.services.mozilla.com]
   kube-system:
     toEntities: [kube-apiserver, host, remote-node]
   kubevirt:
@@ -312,8 +321,12 @@ egressExceptions:
   stalwart:
     toNamespaces: [envoy-gateway]
     toFQDNs: [s3.eu-central-003.backblazeb2.com, imap.fastmail.com, smtp.fastmail.com, imap.purelymail.com, smtp.purelymail.com, github.com, release-assets.githubusercontent.com, objects.githubusercontent.com, icons.duckduckgo.com, version.telemetry.bulwarkmail.org, notifications.relay.bulwarkmail.org]
+  tandoor:
+    toNamespaces: [envoy-gateway]
+    toEntities: [kube-apiserver]
+    toFQDNs: [s3.eu-central-003.backblazeb2.com, api.nal.usda.gov]
   telemetry:
-    toNamespaces: [agent-router, argocd, cert-manager, cliproxy, crowdsec, hindsight, immich, kaneo, kube-system, longhorn-system, pocket-id, spegel, toloka-torznab, volsync]
+    toNamespaces: [agent-router, argocd, cert-manager, cliproxy, crowdsec, hindsight, immich, kaneo, kube-system, longhorn-system, pocket-id, spegel, tandoor, toloka-torznab, volsync]
     toEntities: [kube-apiserver, host, remote-node]
     toFQDNs: [api.telegram.org, hc-ping.com, raw.githubusercontent.com, download.db-ip.com]
     toCIDRs: [10.10.60.1/32, 10.255.254.1/32]
@@ -322,7 +335,7 @@ egressExceptions:
     toEntities: [kube-apiserver]
     toFQDNs: [s3.eu-central-003.backblazeb2.com, radarrapi.servarr.com, toloka.to, utp.to, skyhook.sonarr.tv, services.sonarr.tv, datasets.imdbws.com, api.openai.com]
   toolhive:
-    toNamespaces: [envoy-gateway, kaneo]
+    toNamespaces: [envoy-gateway, kaneo, tandoor]
     toEntities: [kube-apiserver]
     toFQDNs: [registry.npmjs.org]
   unraid:
@@ -362,12 +375,15 @@ sameNamespaceEgress:
   - grafana
   - hermes-karyna
   - hindsight
+  - home-assistant
   - home-infra
+  - homeassistant-operator
   - icarus
   - immich
   - infisical
   - iperf3
   - kaneo
+  - kept
   - kube-system
   - kubevirt
   - librespeed
@@ -383,6 +399,7 @@ sameNamespaceEgress:
   - spegel
   - stalwart
   - tailscale
+  - tandoor
   - telemetry
   - toloka-torznab
   - toolhive

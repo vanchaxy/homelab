@@ -1,0 +1,100 @@
+kept:
+  defaultPodOptions:
+    automountServiceAccountToken: false
+    securityContext:
+      runAsNonRoot: true
+      runAsUser: 1000
+      runAsGroup: 1000
+      fsGroup: 1000
+      fsGroupChangePolicy: OnRootMismatch
+
+  controllers:
+    main:
+      containers:
+        main:
+          image:
+            repository: ghcr.io/ericerkz/kept
+            tag: 1.9.12@sha256:58d1a007863bc1c87acdc7cab198d3ccd2d2c6507ee7ff405338ccf9a16e0054
+          resources:
+            requests:
+              cpu: 10m
+              memory: 256Mi
+            limits:
+              memory: 256Mi
+          env:
+            BASE_URL: https://kept.ivanchenko.io
+            KEPT_LINK_PREVIEW_SCREENSHOTS: '0'
+            KEPT_OIDC_ISSUER: https://id.ivanchenko.io
+            KEPT_OIDC_NAME: Pocket ID
+            KEPT_OIDC_CLIENT_ID:
+              valueFrom:
+                secretKeyRef:
+                  name: kept-oidc
+                  key: client_id
+            KEPT_OIDC_CLIENT_SECRET:
+              valueFrom:
+                secretKeyRef:
+                  name: kept-oidc
+                  key: client_secret
+          probes:
+            readiness: &probe
+              enabled: true
+              custom: true
+              spec:
+                httpGet:
+                  path: /api/health
+                  port: 6767
+            liveness:
+              <<: *probe
+
+  service:
+    main:
+      controller: main
+      type: ClusterIP
+      ports:
+        http:
+          port: 6767
+
+  route:
+    main:
+      hostnames:
+        - kept.ivanchenko.io
+      parentRefs:
+        - name: internal-gw
+          namespace: envoy-gateway
+          sectionName: https
+
+  persistence:
+    data:
+      enabled: true
+      suffix: data
+      storageClass: longhorn-ssd
+      size: 5Gi
+      accessMode: ReadWriteOnce
+      advancedMounts:
+        main:
+          main:
+            - path: /app/data
+
+helpers:
+  oidcClients:
+    - name: kept
+      spec:
+        clientID: "kept"
+        callbackUrls:
+          - "https://kept.ivanchenko.io/api/auth/oidc/callback"
+        launchUrl: "https://kept.ivanchenko.io/"
+        pkceEnabled: true
+        allowedUserGroups:
+          - name: family
+            namespace: pocket-id
+        secret:
+          name: kept-oidc
+  backups:
+    - pvcName: kept-data
+      resticRepoSuffix: kept/data
+      moverSecurityContext:
+        fsGroup: 1000
+        runAsGroup: 1000
+        runAsNonRoot: true
+        runAsUser: 1000
