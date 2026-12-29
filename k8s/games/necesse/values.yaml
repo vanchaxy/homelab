@@ -5,7 +5,7 @@ necesse:
         main:
           image:
             repository: brammys/necesse-server
-            tag: 1-4-0@sha256:4ead13af1a0b473835fc91b1e340746bfc13716ee14ee539283e2c8adb80fb11
+            tag: 1-4-1@sha256:5dccf1b1fbac365b9ad2b24b3861ebae7591aa29fe1895908e3acd08ae6abf56
           env:
             OWNER: vanchaxy
             GIVE_CLIENTS_POWER: 1
