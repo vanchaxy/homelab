@@ -26,3 +26,9 @@ helpers:
       template:
         data:
           apiKey: '{{ .KANEO_API_KEY.Value }}'
+    - name: tandoor-api-key
+      infisical:
+        path: /toolhive
+      template:
+        data:
+          apiKey: '{{ .TANDOOR_API_KEY.Value }}'

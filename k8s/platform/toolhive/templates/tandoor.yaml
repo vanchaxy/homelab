@@ -1,0 +1,40 @@
+apiVersion: toolhive.stacklok.dev/v1beta1
+kind: MCPServer
+metadata:
+  name: tandoor
+  annotations:
+    argocd.argoproj.io/sync-options: SkipDryRunOnMissingResource=true
+spec:
+  groupRef:
+    name: homelab
+  image: ghcr.io/cliftonz/tandoor-recipes-mcp:3.5.5@sha256:983673a59db3dbde484bf68fd7725a9dae59ea2781f4262b505c7a6f46282ad3
+  transport: stdio
+  proxyMode: streamable-http
+  proxyPort: 8080
+  env:
+    - name: HOME
+      value: /tmp
+    - name: TANDOOR_MCP_TRANSPORT
+      value: stdio
+    - name: TANDOOR_URL
+      value: http://tandoor.tandoor.svc.cluster.local:8080
+  secrets:
+    - name: tandoor-api-key
+      key: apiKey
+      targetEnvName: TANDOOR_TOKEN
+  podTemplateSpec:
+    spec:
+      volumes:
+        - name: tmp
+          emptyDir: {}
+      containers:
+        - name: mcp
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+          resources:
+            requests:
+              cpu: 10m
+              memory: 128Mi
+            limits:
+              memory: 256Mi
