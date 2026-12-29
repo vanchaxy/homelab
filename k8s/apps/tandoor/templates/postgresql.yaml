@@ -1,0 +1,29 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: tandoor-postgres
+spec:
+  imageName: 'ghcr.io/cloudnative-pg/postgresql:18.3-minimal-trixie'
+  instances: 1
+  enablePDB: false
+  smartShutdownTimeout: 10
+  resources:
+    requests:
+      cpu: 20m
+      memory: 256Mi
+    limits:
+      memory: 256Mi
+  monitoring:
+    enablePodMonitor: true
+  bootstrap:
+    initdb:
+      database: tandoor
+      owner: tandoor
+  storage:
+    pvcTemplate:
+      accessModes:
+        - ReadWriteOnce
+      resources:
+        requests:
+          storage: 1Gi
+      storageClassName: longhorn-ssd

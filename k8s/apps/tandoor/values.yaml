@@ -1,0 +1,139 @@
+tandoor:
+  defaultPodOptions:
+    automountServiceAccountToken: false
+
+  controllers:
+    main:
+      containers:
+        main:
+          image:
+            repository: docker.io/vabene1111/recipes
+            tag: 2.7.12@sha256:03b17d8e70b94ea940df0e2d4ce39eacf25f89e8e1d15faeab44d69db6aea2d4
+          resources:
+            requests:
+              cpu: 10m
+              memory: 1Gi
+            limits:
+              memory: 1Gi
+          env:
+            TZ: Europe/Berlin
+            TANDOOR_PORT: 8080
+            ALLOWED_HOSTS: tandoor.ivanchenko.io,tandoor.tandoor.svc.cluster.local
+            GUNICORN_WORKERS: 2
+            ALLAUTH_TRUSTED_PROXY_COUNT: 2
+            DB_ENGINE: django.db.backends.postgresql
+            POSTGRES_HOST:
+              valueFrom:
+                secretKeyRef:
+                  name: tandoor-postgres-app
+                  key: host
+            POSTGRES_PORT:
+              valueFrom:
+                secretKeyRef:
+                  name: tandoor-postgres-app
+                  key: port
+            POSTGRES_DB:
+              valueFrom:
+                secretKeyRef:
+                  name: tandoor-postgres-app
+                  key: dbname
+            POSTGRES_USER:
+              valueFrom:
+                secretKeyRef:
+                  name: tandoor-postgres-app
+                  key: username
+            POSTGRES_PASSWORD:
+              valueFrom:
+                secretKeyRef:
+                  name: tandoor-postgres-app
+                  key: password
+            ENABLE_SIGNUP: 1
+            SOCIALACCOUNT_ONLY: 1
+            SOCIAL_PROVIDERS: allauth.socialaccount.providers.openid_connect
+            OIDC_CLIENT_ID:
+              valueFrom:
+                secretKeyRef:
+                  name: tandoor-oidc
+                  key: client_id
+            OIDC_CLIENT_SECRET:
+              valueFrom:
+                secretKeyRef:
+                  name: tandoor-oidc
+                  key: client_secret
+            SOCIALACCOUNT_PROVIDERS: >-
+              {"openid_connect": {"OAUTH_PKCE_ENABLED": True, "APPS": [{"provider_id": "pocket-id", "name": "Pocket ID",
+              "client_id": "$(OIDC_CLIENT_ID)", "secret": "$(OIDC_CLIENT_SECRET)",
+              "settings": {"server_url": "https://id.ivanchenko.io/.well-known/openid-configuration"}}]}}
+          envFrom:
+            - secretRef:
+                name: tandoor-secret
+          probes:
+            readiness:
+              enabled: true
+              custom: true
+              spec:
+                httpGet:
+                  path: /_allauth/browser/v1/config
+                  port: 8080
+                  httpHeaders:
+                    - name: Host
+                      value: tandoor.ivanchenko.io
+                timeoutSeconds: 5
+
+  service:
+    main:
+      controller: main
+      type: ClusterIP
+      ports:
+        http:
+          port: 8080
+
+  route:
+    main:
+      hostnames:
+        - tandoor.ivanchenko.io
+      parentRefs:
+        - name: internal-gw
+          namespace: envoy-gateway
+          sectionName: https
+
+  persistence:
+    media:
+      enabled: true
+      suffix: media
+      storageClass: longhorn-ssd
+      size: 5Gi
+      accessMode: ReadWriteOnce
+      advancedMounts:
+        main:
+          main:
+            - path: /opt/recipes/mediafiles
+
+helpers:
+  oidcClients:
+    - name: tandoor
+      spec:
+        clientID: "tandoor"
+        callbackUrls:
+          - "https://tandoor.ivanchenko.io/accounts/oidc/pocket-id/login/callback/"
+        launchUrl: "https://tandoor.ivanchenko.io/"
+        pkceEnabled: true
+        allowedUserGroups:
+          - name: family
+            namespace: pocket-id
+        secret:
+          name: tandoor-oidc
+  infisicalSecrets:
+    - name: tandoor-secret
+      infisical:
+        path: "/tandoor"
+  backups:
+    - pvcName: tandoor-media
+      resticRepoSuffix: tandoor/media
+    - pvcName: tandoor-postgres-1
+      resticRepoSuffix: tandoor/postgres
+      moverSecurityContext:
+        fsGroup: 26
+        runAsGroup: 26
+        runAsNonRoot: true
+        runAsUser: 26
