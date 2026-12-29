@@ -1,4 +1,25 @@
+# renovate: datasource=docker depName=ghcr.io/home-assistant/home-assistant
+homeAssistantVersion: "2026.12.4"
+# renovate: datasource=github-releases depName=christiaangoossens/hass-oidc-auth
+oidcAuthVersion: "v1.4.0"
+
 helpers:
+  oidcClients:
+    - name: home-assistant
+      spec:
+        clientID: "home-assistant"
+        callbackUrls:
+          - "https://ha.ivanchenko.io/auth/oidc/callback"
+        launchUrl: "https://ha.ivanchenko.io/"
+        isPublic: true
+        pkceEnabled: true
+        allowedUserGroups:
+          - name: admins
+            namespace: pocket-id
+          - name: family
+            namespace: pocket-id
+        secret:
+          name: home-assistant-oidc
   infisicalSecrets:
     - name: home-assistant-secret
       type: kubernetes.io/basic-auth
