@@ -1,0 +1,13 @@
+apiVersion: ha.homeassistant.io/v1
+kind: HomeAssistantIntegration
+metadata:
+  name: mcp-server
+  annotations:
+    argocd.argoproj.io/sync-options: SkipDryRunOnMissingResource=true
+spec:
+  homeAssistantRef:
+    name: home-assistant
+  domain: mcp_server
+  # its only form has no fields
+  steps:
+    - stepId: user
