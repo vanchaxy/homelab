@@ -1,7 +1,18 @@
 # renovate: datasource=docker depName=ghcr.io/home-assistant/home-assistant
 homeAssistantVersion: "2026.12.4"
-# renovate: datasource=github-releases depName=christiaangoossens/hass-oidc-auth
-oidcAuthVersion: "v1.4.0"
+miniRacerVersion: "0.12.4"
+
+customComponents:
+  - name: auth_oidc
+    repository: christiaangoossens/hass-oidc-auth
+    asset: hass-oidc-auth.zip
+    # renovate: datasource=github-releases depName=christiaangoossens/hass-oidc-auth
+    version: "v1.4.0"
+  - name: dreame_vacuum
+    repository: Tasshack/dreame-vacuum
+    asset: dreame_vacuum.zip
+    # renovate: datasource=github-releases depName=Tasshack/dreame-vacuum
+    version: "v2.0.5"
 
 helpers:
   oidcClients:
