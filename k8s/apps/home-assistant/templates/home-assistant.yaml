@@ -16,30 +16,68 @@ spec:
       cpu: 50m
       memory: 1Gi
     limits:
-      memory: 1Gi
+      memory: 2560Mi
   initContainers:
-    - name: install-oidc-auth
-      image: ghcr.io/home-assistant/home-assistant:{{ .Values.homeAssistantVersion }}
+    {{- range .Values.customComponents }}
+    - name: install-{{ .name | replace "_" "-" }}
+      image: ghcr.io/home-assistant/home-assistant:{{ $.Values.homeAssistantVersion }}
       env:
+        - name: NAME
+          value: {{ .name }}
         - name: VERSION
-          value: {{ .Values.oidcAuthVersion | quote }}
+          value: {{ .version | quote }}
+        - name: URL
+          value: https://github.com/{{ .repository }}/releases/download/{{ .version }}/{{ .asset }}
       command:
         - sh
         - -euc
         - |
-          target=/config/custom_components/auth_oidc
-          staging=/config/.auth_oidc
-          grep -qF "\"version\": \"${VERSION#v}\"" "$target/manifest.json" 2>/dev/null && exit 0
+          target="/config/custom_components/$NAME"
+          staging="/config/.$NAME"
+          grep -q "\"version\": \"v\?${VERSION#v}\"" "$target/manifest.json" 2>/dev/null && exit 0
           rm -rf "$staging"
           mkdir -p "$staging" /config/custom_components
-          curl -fsSL --retry 5 --retry-all-errors -o /tmp/auth_oidc.zip \
-            "https://github.com/christiaangoossens/hass-oidc-auth/releases/download/$VERSION/hass-oidc-auth.zip"
-          unzip -q /tmp/auth_oidc.zip -d "$staging"
+          curl -fsSL --retry 5 --retry-all-errors -o /tmp/component.zip "$URL"
+          unzip -q /tmp/component.zip -d "$staging"
           rm -rf "$target"
           mv "$staging" "$target"
       volumeMounts:
         - name: config
           mountPath: /config
+    {{- end }}
+    - name: install-mini-racer
+      image: ghcr.io/home-assistant/home-assistant:{{ .Values.homeAssistantVersion }}
+      env:
+        - name: VERSION
+          value: {{ .Values.miniRacerVersion | quote }}
+      command:
+        - sh
+        - -euc
+        - |
+          target=/config/.mini-racer
+          [ -d "$target/mini_racer-$VERSION.dist-info" ] && exit 0
+          rm -rf "$target.new"
+          apk add --quiet --no-cache libatomic patchelf
+          pip install --quiet --no-deps --root-user-action=ignore --target "$target.new" "mini-racer==$VERSION"
+          cp -L /usr/lib/libatomic.so.1 "$target.new/py_mini_racer/"
+          patchelf --set-rpath '$ORIGIN' "$target.new/py_mini_racer/libmini_racer.so"
+          rm -rf "$target"
+          mv "$target.new" "$target"
+      volumeMounts:
+        - name: config
+          mountPath: /config
+  additionalVolumes:
+    volumes:
+      - name: mini-racer
+        persistentVolumeClaim:
+          claimName: home-assistant-data
+    volumeMounts:
+      - name: mini-racer
+        mountPath: /usr/local/lib/python3.14/site-packages/py_mini_racer
+        subPath: .mini-racer/py_mini_racer
+      - name: mini-racer
+        mountPath: /usr/local/lib/python3.14/site-packages/mini_racer-{{ .Values.miniRacerVersion }}.dist-info
+        subPath: .mini-racer/mini_racer-{{ .Values.miniRacerVersion }}.dist-info
   gateway:
     enabled: true
     host: ha.ivanchenko.io
