@@ -1,0 +1,18 @@
+apiVersion: toolhive.stacklok.dev/v1beta1
+kind: MCPServerEntry
+metadata:
+  name: donetick
+  annotations:
+    argocd.argoproj.io/sync-options: SkipDryRunOnMissingResource=true
+spec:
+  groupRef:
+    name: homelab
+  remoteUrl: http://donetick.donetick.svc.cluster.local:2021/mcp
+  allowPrivateEndpoint: true
+  transport: streamable-http
+  headerForward:
+    addHeadersFromSecret:
+      - headerName: secretkey
+        valueSecretRef:
+          name: donetick-api-key
+          key: apiKey

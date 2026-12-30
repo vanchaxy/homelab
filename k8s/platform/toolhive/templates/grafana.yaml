@@ -1,0 +1,44 @@
+apiVersion: toolhive.stacklok.dev/v1beta1
+kind: MCPServer
+metadata:
+  name: grafana
+  annotations:
+    argocd.argoproj.io/sync-options: SkipDryRunOnMissingResource=true
+spec:
+  groupRef:
+    name: homelab
+  image: docker.io/grafana/mcp-grafana:2.10.0@sha256:9386f8f1779b6bdbe25e50b54754348bbea39f1e37894f4e1601c18e2cef983d
+  transport: stdio
+  proxyMode: streamable-http
+  proxyPort: 8080
+  args:
+    - --transport=stdio
+    - --disable-write
+    - --enabled-tools=search,datasource,prometheus,loki,dashboard
+  env:
+    - name: HOME
+      value: /tmp
+    - name: GRAFANA_URL
+      value: http://grafana-service.grafana.svc.cluster.local:3000
+    - name: GRAFANA_USAGE_STATS
+      value: disabled
+  secrets:
+    - name: grafana-api-key
+      key: apiKey
+      targetEnvName: GRAFANA_SERVICE_ACCOUNT_TOKEN
+  podTemplateSpec:
+    spec:
+      volumes:
+        - name: tmp
+          emptyDir: {}
+      containers:
+        - name: mcp
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+          resources:
+            requests:
+              cpu: 10m
+              memory: 128Mi
+            limits:
+              memory: 256Mi

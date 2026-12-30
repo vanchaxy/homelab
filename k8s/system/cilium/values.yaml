@@ -336,7 +336,7 @@ egressExceptions:
     toEntities: [kube-apiserver]
     toFQDNs: [s3.eu-central-003.backblazeb2.com, radarrapi.servarr.com, toloka.to, utp.to, skyhook.sonarr.tv, services.sonarr.tv, datasets.imdbws.com, api.openai.com]
   toolhive:
-    toNamespaces: [envoy-gateway, kaneo, tandoor]
+    toNamespaces: [actualbudget, argocd, donetick, envoy-gateway, grafana, kaneo, kept, tandoor]
     toEntities: [kube-apiserver]
     toFQDNs: [registry.npmjs.org]
   unraid:

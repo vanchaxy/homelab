@@ -14,6 +14,7 @@ donetick:
               memory: 128Mi
           env:
             DT_ENV: selfhosted
+            DT_MCP_ENABLED: 'true'
             DT_OAUTH2_CLIENT_SECRET:
               valueFrom:
                 secretKeyRef:
