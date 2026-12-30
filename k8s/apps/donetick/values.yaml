@@ -15,6 +15,7 @@ donetick:
           env:
             DT_ENV: selfhosted
             DT_MCP_ENABLED: 'true'
+            DT_SQLITE_PATH: /donetick-data/donetick.db
             DT_OAUTH2_CLIENT_SECRET:
               valueFrom:
                 secretKeyRef:
