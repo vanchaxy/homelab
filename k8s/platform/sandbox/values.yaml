@@ -1,0 +1,15 @@
+# takes the commands. It runs in every sandbox, next to the tools of its image
+sandboxd:
+  image:
+    repository: registry.k8s.io/agent-sandbox/sandboxd
+    tag: v1.0.15@sha256:07c096f2a246ed9ecac7af3311d6fe9d50faf3a9e654645abf1cbcce94fb471d
+
+terminal:
+  image:
+    repository: docker.io/alpine/k8s
+    tag: 1.37.3@sha256:13dc944ef9f90986517337e9145e0f25457a825ff2b5c285e06252542326e5aa
+
+computer:
+  image:
+    repository: quay.io/jupyter/scipy-notebook
+    tag: python-3.14@sha256:c5cdf01d7c38c4b9aa4dc3e54055eaba348eacecbfb24115b3cdf981e45364ef

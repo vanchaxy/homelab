@@ -6,7 +6,10 @@ spec:
   log:
     value: allow
   endpointSelector:
-    matchLabels: {}
+    matchExpressions:
+      - key: k8s:io.kubernetes.pod.namespace
+        operator: NotIn
+        values: {{ .Values.strictNamespaces | toJson }}
   egress:
     - toEndpoints:
         - matchLabels:

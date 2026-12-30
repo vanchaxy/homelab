@@ -207,6 +207,10 @@ helpers:
     clientSecretName: "hubble-oidc"
     cookieDomain: "hubble.ivanchenko.io"
 
+# the audit rules don't allow anything here. The namespace has its own rules
+strictNamespaces:
+  - sandbox
+
 egressExceptions:
   abiotic-factor:
     toFQDNs: [s3.eu-central-003.backblazeb2.com]
@@ -217,6 +221,8 @@ egressExceptions:
     toNamespaces: [envoy-gateway, cliproxy]
     toEntities: [kube-apiserver]
     toFQDNs: [tee.redpill.ai, generativelanguage.googleapis.com, api.deepseek.com, llm.chutes.ai, api.confidential.ai]
+  agent-sandbox:
+    toEntities: [kube-apiserver]
   amdgpu:
     toEntities: [kube-apiserver]
   argocd:
