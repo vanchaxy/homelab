@@ -1,0 +1,43 @@
+apiVersion: toolhive.stacklok.dev/v1beta1
+kind: MCPServer
+metadata:
+  name: kept
+  annotations:
+    argocd.argoproj.io/sync-options: SkipDryRunOnMissingResource=true
+spec:
+  groupRef:
+    name: homelab
+  image: ghcr.io/ericerkz/kept:1.9.12@sha256:58d1a007863bc1c87acdc7cab198d3ccd2d2c6507ee7ff405338ccf9a16e0054
+  transport: stdio
+  proxyMode: streamable-http
+  proxyPort: 8080
+  args:
+    - node
+    - mcp/index.mjs
+  env:
+    - name: HOME
+      value: /tmp
+    - name: DATA_DIR
+      value: /tmp
+    - name: KEPT_BASE_URL
+      value: http://kept.kept.svc.cluster.local:6767
+  secrets:
+    - name: kept-api-key
+      key: apiKey
+      targetEnvName: KEPT_MCP_TOKEN
+  podTemplateSpec:
+    spec:
+      volumes:
+        - name: tmp
+          emptyDir: {}
+      containers:
+        - name: mcp
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+          resources:
+            requests:
+              cpu: 10m
+              memory: 128Mi
+            limits:
+              memory: 256Mi

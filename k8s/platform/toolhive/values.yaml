@@ -32,3 +32,46 @@ helpers:
       template:
         data:
           apiKey: '{{ .TANDOOR_API_KEY.Value }}'
+    - name: donetick-api-key
+      infisical:
+        path: /toolhive
+      template:
+        data:
+          apiKey: '{{ .DONETICK_API_KEY.Value }}'
+    - name: kept-api-key
+      infisical:
+        path: /toolhive
+      template:
+        data:
+          apiKey: '{{ .KEPT_API_KEY.Value }}'
+    - name: home-assistant-api-key
+      infisical:
+        path: /toolhive
+      template:
+        data:
+          authorization: 'Bearer {{ .HOME_ASSISTANT_API_KEY.Value }}'
+    - name: stalwart-app-password
+      infisical:
+        path: /toolhive
+      template:
+        data:
+          password: '{{ .STALWART_APP_PASSWORD.Value }}'
+    - name: actualbudget-api-key
+      infisical:
+        path: /toolhive
+      template:
+        data:
+          apiKey: '{{ .ACTUALBUDGET_API_KEY.Value }}'
+          syncId: '{{ .ACTUALBUDGET_SYNC_ID.Value }}'
+    - name: grafana-api-key
+      infisical:
+        path: /toolhive
+      template:
+        data:
+          apiKey: '{{ .GRAFANA_API_KEY.Value }}'
+    - name: argocd-api-key
+      infisical:
+        path: /toolhive
+      template:
+        data:
+          apiKey: '{{ .ARGOCD_API_KEY.Value }}'

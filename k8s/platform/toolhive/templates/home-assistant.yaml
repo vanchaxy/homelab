@@ -1,0 +1,28 @@
+apiVersion: toolhive.stacklok.dev/v1beta1
+kind: MCPServerEntry
+metadata:
+  name: home-assistant
+  annotations:
+    argocd.argoproj.io/sync-options: SkipDryRunOnMissingResource=true
+spec:
+  groupRef:
+    name: homelab
+  remoteUrl: https://ha.ivanchenko.io/api/mcp/assist
+  transport: streamable-http
+  externalAuthConfigRef:
+    name: home-assistant
+---
+# headerForward refuses Authorization
+apiVersion: toolhive.stacklok.dev/v1beta1
+kind: MCPExternalAuthConfig
+metadata:
+  name: home-assistant
+  annotations:
+    argocd.argoproj.io/sync-options: SkipDryRunOnMissingResource=true
+spec:
+  type: headerInjection
+  headerInjection:
+    headerName: Authorization
+    valueSecretRef:
+      name: home-assistant-api-key
+      key: authorization

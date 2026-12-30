@@ -12,6 +12,7 @@ argo-cd:
       createSecret: false
     cm:
       admin.enabled: true
+      accounts.mcp: apiKey
       resource.ignoreResourceUpdatesEnabled: true
       resource.customizations.ignoreDifferences.argoproj.io_ApplicationSet: |
         jqPathExpressions:
@@ -75,6 +76,7 @@ argo-cd:
     rbac:
       policy.csv: |
         g, admins, role:admin
+        g, mcp, role:readonly
   dex:
     enabled: false
   controller:
