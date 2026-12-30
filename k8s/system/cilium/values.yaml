@@ -271,10 +271,11 @@ egressExceptions:
     toFQDNs: [s3.eu-central-003.backblazeb2.com]
   home-assistant:
     toNamespaces: [envoy-gateway]
-    toFQDNs: [s3.eu-central-003.backblazeb2.com, github.com, release-assets.githubusercontent.com, dl-cdn.alpinelinux.org, '*.iot.dreame.tech', 'app.mt.*.iot.dreame.tech', alerts.home-assistant.io, analytics-api.home-assistant.io, brands.home-assistant.io, api.met.no, aa015h6buqvih86i1.api.met.no, pypi.org, files.pythonhosted.org, wheels.home-assistant.io]
+    toFQDNs: [s3.eu-central-003.backblazeb2.com, github.com, release-assets.githubusercontent.com, api.github.com, codeload.github.com, dl-cdn.alpinelinux.org, '*.iot.dreame.tech', 'app.mt.*.iot.dreame.tech', alerts.home-assistant.io, analytics-api.home-assistant.io, brands.home-assistant.io, api.met.no, aa015h6buqvih86i1.api.met.no, pypi.org, files.pythonhosted.org, wheels.home-assistant.io]
   homeassistant-operator:
     toNamespaces: [home-assistant]
     toEntities: [kube-apiserver]
+    toFQDNs: [api.github.com, codeload.github.com, github.com, release-assets.githubusercontent.com]
   icarus:
     toFQDNs: [s3.eu-central-003.backblazeb2.com]
   immich:

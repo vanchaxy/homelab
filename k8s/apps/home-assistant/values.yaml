@@ -13,6 +13,14 @@ customComponents:
     asset: dreame_vacuum.zip
     # renovate: datasource=github-releases depName=Tasshack/dreame-vacuum
     version: "v2.0.5"
+    exclude:
+      - frontend.py
+
+dashboardCards:
+  - name: dreame-vacuum-card
+    repository: fabioscarparo/dreame-vacuum-card
+    # renovate: datasource=github-releases depName=fabioscarparo/dreame-vacuum-card
+    version: "v0.1.13"
 
 helpers:
   oidcClients:

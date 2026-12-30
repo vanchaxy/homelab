@@ -28,19 +28,25 @@ spec:
           value: {{ .version | quote }}
         - name: URL
           value: https://github.com/{{ .repository }}/releases/download/{{ .version }}/{{ .asset }}
+        - name: EXCLUDE
+          value: {{ join " " .exclude | quote }}
       command:
         - sh
         - -euc
         - |
           target="/config/custom_components/$NAME"
           staging="/config/.$NAME"
-          grep -q "\"version\": \"v\?${VERSION#v}\"" "$target/manifest.json" 2>/dev/null && exit 0
-          rm -rf "$staging"
-          mkdir -p "$staging" /config/custom_components
-          curl -fsSL --retry 5 --retry-all-errors -o /tmp/component.zip "$URL"
-          unzip -q /tmp/component.zip -d "$staging"
-          rm -rf "$target"
-          mv "$staging" "$target"
+          if ! grep -q "\"version\": \"v\?${VERSION#v}\"" "$target/manifest.json" 2>/dev/null; then
+            rm -rf "$staging"
+            mkdir -p "$staging" /config/custom_components
+            curl -fsSL --retry 5 --retry-all-errors -o /tmp/component.zip "$URL"
+            unzip -q /tmp/component.zip -d "$staging"
+            rm -rf "$target"
+            mv "$staging" "$target"
+          fi
+          for file in $EXCLUDE; do
+            rm -f "$target/$file"
+          done
       volumeMounts:
         - name: config
           mountPath: /config
@@ -122,3 +128,19 @@ spec:
       use_x_forwarded_for: true
       trusted_proxies:
         - 10.244.0.0/16
+{{- range .Values.dashboardCards }}
+---
+apiVersion: ha.homeassistant.io/v1
+kind: HomeAssistantCommunityRepository
+metadata:
+  name: {{ .name }}
+  annotations:
+    argocd.argoproj.io/sync-options: SkipDryRunOnMissingResource=true
+spec:
+  homeAssistantRef:
+    name: home-assistant
+  category: plugin
+  repository: {{ .repository }}
+  ref: {{ .version | quote }}
+  source: release
+{{- end }}
