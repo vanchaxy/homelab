@@ -6,7 +6,7 @@ dependencies:
     version: 0.100.2
     repository: https://victoriametrics.github.io/helm-charts/
   - name: prometheus-operator-crds
-    version: 33.0.2
+    version: 34.0.0
     repository: https://prometheus-community.github.io/helm-charts/
   - name: vector
     version: 0.63.0
