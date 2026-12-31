@@ -1,3 +1,7 @@
 apiVersion: v2
 name: sandbox
 version: 0.0.0
+dependencies:
+  - name: helpers
+    version: 0.1.0
+    repository: file://../../../k8s/_helpers

@@ -1,0 +1,96 @@
+apiVersion: extensions.agents.x-k8s.io/v1beta1
+kind: SandboxTemplate
+metadata:
+  name: browser
+spec:
+  networkPolicyManagement: Unmanaged # its own rule would allow the internet
+  podTemplate:
+    metadata:
+      labels:
+        sandbox: browser
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      dnsPolicy: None # the name server of the cluster knows everything at home
+      dnsConfig:
+        nameservers: [1.1.1.1, 9.9.9.9]
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      imagePullSecrets:
+        - name: ghcr-login-secret
+      containers:
+        - name: browser
+          image: "{{ .Values.browser.image.repository }}:{{ .Values.browser.image.tag }}"
+          command: [/sandboxd/sandboxd]
+          ports:
+            - containerPort: 8080
+            - containerPort: 9090
+          readinessProbe:
+            httpGet:
+              path: /v1/health
+              port: 8080
+            periodSeconds: 2
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: [ALL]
+          resources:
+            requests:
+              cpu: 10m
+              memory: 64Mi
+            limits:
+              cpu: "2"
+              memory: 4Gi
+              ephemeral-storage: 5Gi
+          volumeMounts:
+            - name: sandboxd
+              mountPath: /sandboxd
+              subPath: usr/local/bin
+              readOnly: true
+            - name: workspace
+              mountPath: /workspace
+      volumes:
+        - name: sandboxd
+          image:
+            reference: "{{ .Values.sandboxd.image.repository }}:{{ .Values.sandboxd.image.tag }}"
+        - name: workspace
+          emptyDir: {}
+---
+apiVersion: extensions.agents.x-k8s.io/v1beta1
+kind: SandboxWarmPool
+metadata:
+  name: browser
+spec:
+  replicas: 1
+  sandboxTemplateRef:
+    name: browser
+  updateStrategy:
+    type: Recreate
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: browser
+spec:
+  endpointSelector:
+    matchLabels:
+      sandbox: browser
+  egress: # the internet, and nothing at home
+    - toCIDRSet:
+        - cidr: 0.0.0.0/0
+          except: [10.0.0.0/8, 100.64.0.0/10, 169.254.0.0/16, 172.16.0.0/12, 192.168.0.0/16]
+  ingress:
+    - fromEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: everything
+      toPorts:
+        - ports:
+            - port: "8080"
+              protocol: TCP
+            - port: "9090"
+              protocol: TCP

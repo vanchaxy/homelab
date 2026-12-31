@@ -13,3 +13,12 @@ computer:
   image:
     repository: quay.io/jupyter/scipy-notebook
     tag: python-3.14@sha256:c5cdf01d7c38c4b9aa4dc3e54055eaba348eacecbfb24115b3cdf981e45364ef
+
+browser:
+  image:
+    repository: ghcr.io/vanchaxy/everything/browser
+    tag: sha-924adaf@sha256:16a4aa2ce9f3e0a179255f4e754c84263d12afc175b36cddf808fe3f52dcf0b2
+
+helpers:
+  ghcrSecret:
+    enabled: true
